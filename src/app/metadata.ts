@@ -143,7 +143,7 @@ export const structuredData = {
     email: `mailto:${portfolioData.personal.email}`,
     worksFor: {
         '@type': 'Organization',
-        name: 'RNR Consulting Pvt. Ltd.',
+        name: 'Nextent Labs',
     },
     alumniOf: {
         '@type': 'CollegeOrUniversity',
@@ -225,8 +225,8 @@ export const faqSchema = {
                 text:
                     'He designs and builds intelligent, production-ready systems — GenAI and Retrieval-Augmented ' +
                     'Generation (RAG) pipelines, multi-agent architectures, distributed backends, and modern web ' +
-                    'applications. He works as an AI/ML web developer at RNR Consulting Pvt. Ltd. and as an ' +
-                    'independent freelance engineer.',
+                    'applications. He works as an AI Engineer at Nextent Labs on groundwater and ' +
+                    'environmental intelligence systems.',
             },
         },
         {
@@ -247,7 +247,7 @@ export const faqSchema = {
                 text:
                     'Notable projects include a real-time GenAI assistant using GraphRAG and Neo4j, a ' +
                     'privacy-preserving federated-learning fraud detector (91% accuracy), a deepfake detection ' +
-                    'system (95% accuracy), and GigX, a decentralized freelance marketplace built on Ethereum ' +
+                    'system, and GigX, a decentralized freelance marketplace built on Ethereum ' +
                     'smart contracts.',
             },
         },

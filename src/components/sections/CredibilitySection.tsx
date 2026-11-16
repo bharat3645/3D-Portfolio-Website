@@ -40,7 +40,7 @@ function Credibility() {
                         <SectionLabel>Education</SectionLabel>
                         <div className="pl-4 space-y-8">{/* Removed border for seamless look */}
                             <div>
-                                <h4 className="font-display text-xl font-bold text-text-primary">B.Tech (Hons.) in CSE — Data Science</h4>
+                                <h4 className="font-display text-xl font-bold text-text-primary">B.Tech in CSE — Data Science minor</h4>
                                 <p className="text-sm text-text-secondary mt-1">Symbiosis Institute of Technology, Nagpur</p>
                                 <p className="font-mono text-xs text-text-muted mt-2">Aug 2022 – Present</p>
                             </div>

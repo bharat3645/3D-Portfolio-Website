@@ -68,7 +68,7 @@ export const portfolioData = {
             ],
             capabilities: [
                 "Object detection & classification",
-                "Deepfake detection (95% accuracy)",
+                "Deepfake detection",
                 "Medical imaging analysis",
                 "Privacy-preserving ML",
                 "Anomaly detection"
@@ -276,7 +276,7 @@ The one-pass workflow significantly reduces encryption time compared to traditio
         {
             id: "deepfake-detection",
             title: "DeepFake Detection System",
-            tagline: "CNN-based detector with 95% accuracy and MCDM enhancement",
+            tagline: "CNN-based detector with MCDM enhancement",
             period: "May 2024 - Jul 2024",
             problem: "Rising deepfake content threatens media authenticity and trust.",
             solution: "Built CNN-based detection system with multi-criteria decision making for robust deepfake identification.",
@@ -288,7 +288,7 @@ The one-pass workflow significantly reduces encryption time compared to traditio
             ],
             techStack: ["TensorFlow", "Keras", "CNN", "OpenCV", "Python"],
             impact: [
-                "95% detection accuracy",
+                "CNN detector with MCDM decision fusion",
                 "Real-time processing",
                 "MCDM-enhanced reliability"
             ],
@@ -658,7 +658,7 @@ When no OpenAI or Anthropic key is configured, prompt parsing falls back to a de
             description: "Research on CNN-based deepfake detection systems",
             technologies: ["TensorFlow", "Keras", "CNN", "OpenCV", "Python"],
             achievements: [
-                "Developed deepfake detection system with 95% accuracy",
+                "Developed a CNN-based deepfake detection system",
                 "Published research paper",
                 "Implemented MCDM enhancement"
             ]
@@ -666,12 +666,12 @@ When no OpenAI or Anthropic key is configured, prompt parsing falls back to a de
     ],
 
     education: {
-        degree: "B.Tech (Hons.) in Computer Science - Data Science",
+        degree: "B.Tech in Computer Science and Engineering, Data Science minor",
         institution: "Symbiosis Institute of Technology, Nagpur",
         university: "Symbiosis International (Deemed University)",
         location: "Nagpur, India",
-        period: "2021 - 2026",
-        cgpa: "7.68/10",
+        period: "2022 - 2026",
+        cgpa: "7.78/10",
         highlights: [
             "Specialization in Data Science",
             "Focus on AI/ML and Distributed Systems",
