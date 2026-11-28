@@ -35,11 +35,7 @@ export function BlogPreviewSection() {
         >
             {/* Decorative bg text */}
             <div className="section-bg-text" aria-hidden="true">
-                <span
-                    // @ts-ignore
-                    string="parallax"
-                    string-speed="-0.06"
-                >
+                <span className="bg-drift">
                     LOGS
                 </span>
             </div>

@@ -664,3 +664,55 @@ section+section {
 @media (pointer: coarse) {
   .cursor-ring-wrapper, .cursor-dot, .cursor-ring { display: none !important; }
 }
+
+/* ── Scroll progress rail: compositor-driven where supported (see ScrollProgress.tsx). */
+.scroll-rail {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 9997;
+  transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, #B91325, #FF2A42 60%, #E61E32);
+  box-shadow: 0 0 12px rgba(230, 30, 50, 0.45);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-rail { animation: rail-fill linear both; animation-timeline: scroll(root block); }
+}
+@keyframes rail-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ── Oversized background words drift against the scroll (replaces StringTune parallax,
+      which ran its own per-frame loop for these two elements). Compositor-only. */
+.bg-drift { display: inline-block; will-change: transform; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .bg-drift { animation: bg-drift linear both; animation-timeline: view(); }
+  }
+}
+@keyframes bg-drift { from { transform: translate3d(0, 12vh, 0); } to { transform: translate3d(0, -12vh, 0); } }
+
+/* ── Micro details ─────────────────────────────────────────────────────────── */
+html { -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; }
+body { font-kerning: normal; font-optical-sizing: auto; }
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
+section[id], article[id] { scroll-margin-top: 24px; }
+.stats-number, time, .tabular { font-variant-numeric: tabular-nums; }
+
+/* Thin, quiet scrollbar that lights up on hover. */
+html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.14) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(230,30,50,0.6); }
+
+/* Press feedback: buttons and pill links give under the finger/click. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-btn:active, a.block.border:active, button.border:not([disabled]):active { transform: scale(0.97); }
+}
+
+/* Focus ring follows the element's own corner radius and never clips. */
+*:focus-visible { border-radius: inherit; }
+a:focus-visible, button:focus-visible { outline-offset: 3px; }
+
+/* Images fade in once decoded instead of popping. */
+@media (prefers-reduced-motion: no-preference) {
+  img[loading="lazy"] { transition: opacity 0.4s ease; }
+}

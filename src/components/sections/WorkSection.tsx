@@ -39,10 +39,7 @@ export function WorkSection() {
                 aria-hidden="true"
             >
                 <span
-                    className="font-display font-black text-[20vw] text-white/[0.022] tracking-tighter select-none leading-none"
-                    // @ts-ignore
-                    string="parallax"
-                    string-speed="-0.07"
+                    className="bg-drift font-display font-black text-[20vw] text-white/[0.022] tracking-tighter select-none leading-none"
                 >
                     WORK
                 </span>
@@ -160,9 +157,11 @@ function ProjectCard({
             initial={{ opacity: 0, y: 40 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1, delay: index * 0.08, ease: EASE }}
+            className="h-full"
         >
             <div
                 ref={cardRef}
+                className="h-full"
                 onMouseMove={onMouseMove}
                 onMouseEnter={onMouseEnter}
                 onMouseLeave={onMouseLeave}
@@ -171,13 +170,13 @@ function ProjectCard({
             >
                 <Link
                     href={project.link}
-                    className="group relative block"
+                    className="group relative block h-full"
                     aria-label={`View ${project.title} project`}
                 >
                     {/* RAF-controlled inner — no React state on move */}
                     <div
                         ref={innerRef}
-                        className="work-card-inner"
+                        className="work-card-inner h-full"
                         style={{
                             transformStyle: 'preserve-3d',
                             transform: 'perspective(1200px) rotateX(0deg) rotateY(0deg)',

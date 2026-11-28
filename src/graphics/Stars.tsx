@@ -46,22 +46,20 @@ const StarField = () => {
             y: Math.random() * H,
             size: Math.random() * 1.4 + 0.2,
             opacity: Math.random() * 0.55 + 0.1,
-            speed: Math.random() * 0.12 + 0.04,
+            speed: (Math.random() * 0.12 + 0.04) * 0.4, // per frame at 60fps (was tuned for 24fps)
         }));
 
         const paint = (warp: number) => {
             ctx.clearRect(0, 0, W, H);
-            stars.forEach(s => {
+            ctx.fillStyle = '#fff';
+            for (const s of stars) {
                 s.y += s.speed * warp;
                 if (s.y > H) { s.y = 0; s.x = Math.random() * W; }
-
-                ctx.fillStyle = `rgba(255,255,255,${s.opacity})`;
-                if (warp > 2) {
-                    ctx.fillRect(s.x, s.y, s.size, s.speed * warp * 2); // warp streaks
-                } else {
-                    ctx.fillRect(s.x, s.y, s.size, s.size);
-                }
-            });
+                ctx.globalAlpha = s.opacity;
+                // Streak length eases with scroll speed instead of snapping at a threshold.
+                ctx.fillRect(s.x, s.y, s.size, s.size + Math.max(0, warp - 1) * s.speed * 2);
+            }
+            ctx.globalAlpha = 1;
         };
 
         const onResize = () => {
@@ -81,16 +79,15 @@ const StarField = () => {
             return () => window.removeEventListener('resize', onResize);
         }
 
-        // Animate on the single shared rAF tick (24fps cap; skip while tab hidden).
-        let last = 0;
-        const FPS = 24;
-        const interval = 1000 / FPS;
-        const tick = (ts: number) => {
+        // Animate on the shared rAF tick at display rate, so the field moves in
+        // step with the scroll (a 24fps cap read as stutter next to 60fps scrolling).
+        // Warp is smoothed so streaks grow and fade instead of popping.
+        let warp = 1;
+        const tick = () => {
             if (document.hidden) return;
-            if (ts - last < interval) return;
-            last = ts;
             const vel = Math.abs(stateRef.current.scrollVelocity || 0);
-            paint(1 + Math.min(vel * 4, 8));
+            warp += (1 + Math.min(vel * 0.6, 8) - warp) * 0.12;
+            paint(warp);
         };
         const unsub = subscribe(tick);
 

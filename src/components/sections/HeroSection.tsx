@@ -47,9 +47,35 @@ export function HeroSection() {
         return () => { off(); if (idleId !== undefined) w.cancelIdleCallback?.(idleId); };
     }, []);
 
-    const handleSplineLoad = useCallback((_app: Application) => {
+    const splineApp = useRef<Application | null>(null);
+    const handleSplineLoad = useCallback((app: Application) => {
+        splineApp.current = app;
         setSplineReady(true);
     }, []);
+
+    // Off screen, the scene still rendered every frame and its runtime called
+    // getBoundingClientRect() on every scroll event (a forced layout per tick).
+    // Pause both while the hero is out of view.
+    useEffect(() => {
+        const el = ref.current;
+        if (!el || !splineReady) return;
+        const app = splineApp.current as (Application & { _onScroll?: EventListener }) | null;
+        if (!app) return;
+        let paused = false;
+        const io = new IntersectionObserver(([e]) => {
+            if (!e.isIntersecting && !paused) {
+                paused = true;
+                if (app._onScroll) document.removeEventListener('scroll', app._onScroll);
+                app.stop();
+            } else if (e.isIntersecting && paused) {
+                paused = false;
+                if (app._onScroll) document.addEventListener('scroll', app._onScroll);
+                app.play();
+            }
+        }, { rootMargin: '0px 0px 0px 0px' });
+        io.observe(el);
+        return () => io.disconnect();
+    }, [splineReady]);
 
     return (
         <section

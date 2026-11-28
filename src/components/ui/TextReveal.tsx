@@ -45,12 +45,14 @@ export function WordReveal({ text, delay = 0, className = '', wordClass = '', st
     const inView = useInView(ref, { once: true, margin: '-60px' });
 
     return (
-        <div ref={ref} className={`flex flex-wrap ${className}`} style={{ columnGap: '0.28em', rowGap: 0 }}>
-            {text.split(' ').map((word, i) => (
+        <div ref={ref} className={`flex flex-wrap ${className}`}>
+            {/* The word gap lives on each word so it is measured in the heading's own
+                font size (a gap on this wrapper used the body size and words ran together). */}
+            {text.split(' ').map((word, i, all) => (
                 <span key={i} style={{ overflow: 'hidden', display: 'inline-block' }}>
                     <motion.span
                         className={wordClass}
-                        style={{ display: 'block' }}
+                        style={{ display: 'block', paddingRight: i < all.length - 1 ? '0.24em' : undefined }}
                         initial={{ y: '110%' }}
                         animate={inView ? { y: '0%' } : {}}
                         transition={{ duration: 0.85, delay: delay + i * stagger, ease: EASE }}

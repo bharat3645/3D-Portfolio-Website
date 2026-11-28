@@ -1,26 +1,37 @@
 'use client';
 
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 
 /**
- * Page-wide scroll progress rail — the "journey" cue. Fills left→right as the
- * visitor travels the whole story. Spring-smoothed so it glides instead of
- * stepping. Pure compositor transform (scaleX) — no layout, no paint thrash.
+ * Page-wide scroll progress rail. Where the browser supports scroll-driven
+ * animations it runs entirely on the compositor (CSS `animation-timeline:
+ * scroll()`), so it costs nothing on the main thread while scrolling. Elsewhere
+ * it follows the scroll position once per frame. Lenis already smooths the
+ * scroll itself, so no spring is layered on top (that read as a lag).
  */
 export function ScrollProgress() {
-    const { scrollYProgress } = useScroll();
-    const scaleX = useSpring(scrollYProgress, {
-        stiffness: 120,
-        damping: 30,
-        mass: 0.3,
-    });
+    const ref = useRef<HTMLDivElement>(null);
 
-    return (
-        <motion.div
-            aria-hidden="true"
-            className="fixed top-0 left-0 right-0 h-[2px] z-[9997] origin-left
-                       bg-gradient-to-r from-[#B91325] via-[#FF2A42] to-[#E61E32]"
-            style={{ scaleX, boxShadow: '0 0 12px rgba(230,30,50,0.5)' }}
-        />
-    );
+    useEffect(() => {
+        if (typeof CSS !== 'undefined' && CSS.supports?.('animation-timeline: scroll()')) return;
+        const el = ref.current;
+        if (!el) return;
+        let raf = 0;
+        const update = () => {
+            raf = 0;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            el.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+        };
+        const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+        return () => {
+            cancelAnimationFrame(raf);
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+        };
+    }, []);
+
+    return <div ref={ref} aria-hidden="true" className="scroll-rail" />;
 }

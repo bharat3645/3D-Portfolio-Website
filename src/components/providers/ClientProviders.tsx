@@ -6,13 +6,11 @@ import { ThemeProvider } from '@/core/ThemeProvider';
 import { Analytics } from '@/components/systems/Analytics';
 import { ServiceWorkerRegister } from '@/components/systems/ServiceWorkerRegister';
 import { ProgressBar } from '@/components/systems/ProgressBar';
-import { StringTuneProvider } from '@/components/systems/StringTuneProvider';
 
 export function ClientProviders({ children }: { children: React.ReactNode }) {
     return (
         <ThemeProvider>
             <MotionProvider>
-                <StringTuneProvider>
                     <Suspense fallback={null}>
                         <Analytics />
                     </Suspense>
@@ -21,7 +19,6 @@ export function ClientProviders({ children }: { children: React.ReactNode }) {
                         <ProgressBar />
                     </Suspense>
                     {children}
-                </StringTuneProvider>
             </MotionProvider>
         </ThemeProvider>
     );

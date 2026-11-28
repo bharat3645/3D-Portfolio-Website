@@ -1,13 +1,21 @@
 'use client';
 
-import React, { Suspense, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
+import React, { Suspense, useEffect, useState } from 'react';
+import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls, Preload, useGLTF, PerformanceMonitor } from '@react-three/drei';
 import CanvasLoader from './Loader';
 import { detectQuality } from '@/hooks/useQuality';
 
 const Earth = () => {
     const earth = useGLTF('/planet/scene.gltf');
+    const { gl, scene, camera } = useThree();
+
+    // Compile shaders and upload textures as soon as the model arrives (while the
+    // section is still off screen), so the first visible frame is cheap.
+    useEffect(() => {
+        gl.compile(scene, camera);
+        gl.render(scene, camera); // one draw uploads the textures
+    }, [earth, gl, scene, camera]);
 
     return (
         <primitive
@@ -19,7 +27,7 @@ const Earth = () => {
     );
 };
 
-export const EarthCanvas = () => {
+export const EarthCanvas = ({ active = true }: { active?: boolean }) => {
     // DPR ceiling by device tier; PerformanceMonitor adapts live within that range.
     const q = detectQuality();
     const ceiling = q === 'high' ? 2 : q === 'med' ? 1.5 : 1;
@@ -28,7 +36,9 @@ export const EarthCanvas = () => {
     return (
         <Canvas
             shadows={false}
-            frameloop="always"
+            // 'never' off screen: OrbitControls' autoRotate would otherwise keep
+            // requesting frames even in 'demand' mode.
+            frameloop={active ? 'always' : 'never'}
             dpr={dpr}
             gl={{ powerPreference: "high-performance", antialias: false, stencil: false, depth: true }}
             camera={{

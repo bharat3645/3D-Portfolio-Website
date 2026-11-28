@@ -101,7 +101,7 @@ export function MotionProvider({ children }: MotionProviderProps) {
         if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
         const lenis = new Lenis({
-            lerp: 0.085,            // responsive catch-up; higher = snappier
+            lerp: 0.1,              // responsive catch-up; higher = snappier
             orientation: 'vertical',
             smoothWheel: true,
             wheelMultiplier: 1.0, // 1:1 with native wheel distance

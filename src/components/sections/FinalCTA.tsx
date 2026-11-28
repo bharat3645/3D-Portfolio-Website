@@ -114,19 +114,50 @@ function ResumePicker() {
 export function FinalCTA() {
     const sectionRef = useRef<HTMLElement>(null);
     const [earthMounted, setEarthMounted] = useState(false);
+    const [earthActive, setEarthActive] = useState(false);
 
-    // Mount EarthCanvas when the contact section is near; UNMOUNT it once it's
-    // well off-screen. Earth runs frameloop="always" (smooth autorotate), so it
-    // must not keep rendering when scrolled away — gating here is the throttle.
+    // The Earth used to mount 300px before view and unmount after, so every pass
+    // rebuilt the WebGL context and recompiled shaders mid-scroll (70-90 ms
+    // freezes). Now it mounts once, well ahead of time while the browser is idle,
+    // stays mounted, and only its render loop pauses while it is off screen.
     useEffect(() => {
         const el = sectionRef.current;
         if (!el) return;
-        const observer = new IntersectionObserver(
-            ([entry]) => setEarthMounted(entry.isIntersecting),
-            { rootMargin: '300px' }
-        );
-        observer.observe(el);
-        return () => observer.disconnect();
+        const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+        let idleId: number | undefined;
+        let quiet: ReturnType<typeof setTimeout> | undefined;
+        // WebGL context creation blocks for ~100 ms, so wait for a pause in
+        // scrolling (or the section actually arriving) before doing it.
+        const mountWhenQuiet = () => {
+            clearTimeout(quiet);
+            quiet = setTimeout(() => {
+                window.removeEventListener('scroll', mountWhenQuiet);
+                if (w.requestIdleCallback) idleId = w.requestIdleCallback(() => setEarthMounted(true), { timeout: 2000 });
+                else setEarthMounted(true);
+            }, 300);
+        };
+        const near = new IntersectionObserver(([e]) => {
+            if (!e.isIntersecting) return;
+            near.disconnect();
+            window.addEventListener('scroll', mountWhenQuiet, { passive: true });
+            mountWhenQuiet();
+        }, { rootMargin: '2400px 0px' });
+        const visible = new IntersectionObserver(([e]) => {
+            setEarthActive(e.isIntersecting);
+            if (e.isIntersecting) setEarthMounted(true);
+        }, { rootMargin: '150px 0px' });
+        // Desktop: warm it up at the first pause in scrolling once the hero has
+        // settled, so it is long ready by the time anyone reaches the footer.
+        // Phones keep the closer trigger to save data.
+        const desktop = window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches;
+        const early = desktop ? setTimeout(() => {
+            near.disconnect();
+            window.addEventListener('scroll', mountWhenQuiet, { passive: true });
+            mountWhenQuiet();
+        }, 6000) : undefined;
+        near.observe(el);
+        visible.observe(el);
+        return () => { near.disconnect(); visible.disconnect(); clearTimeout(quiet); clearTimeout(early); window.removeEventListener('scroll', mountWhenQuiet); if (idleId !== undefined) w.cancelIdleCallback?.(idleId); };
     }, []);
 
     return (
@@ -138,16 +169,22 @@ export function FinalCTA() {
             {/* Earth — mounted lazily on scroll proximity */}
             {earthMounted && (
                 <div className="absolute inset-0 z-0 h-full w-full opacity-22 pointer-events-none">
-                    <EarthCanvas />
+                    <EarthCanvas active={earthActive} />
                 </div>
             )}
 
             {/* Ambient glow */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0" aria-hidden="true">
-                <div className="w-[500px] h-[500px] rounded-full bg-[#E61E32] opacity-[0.035] blur-[100px]" />
+                <div className="w-[700px] h-[700px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(230,30,50,0.05) 0%, rgba(230,30,50,0.02) 35%, transparent 65%)' }} />
             </div>
 
             <div className="relative z-10 max-w-3xl w-full text-center">
+                {/* Soft scrim so the copy stays readable over the bright Earth bands. */}
+                <div
+                    aria-hidden="true"
+                    className="absolute -inset-x-24 -inset-y-16 -z-10 pointer-events-none"
+                    style={{ background: 'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(5,5,5,0.88) 0%, rgba(5,5,5,0.62) 50%, transparent 82%)' }}
+                />
 
                 <WordReveal
                     text="Let's build something ambitious."
