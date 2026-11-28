@@ -213,10 +213,10 @@ function ProjectCard({
                         {/* Top row */}
                         <div className="flex justify-between items-start relative z-10 mb-12">
                             <div className="flex flex-col gap-1">
-                                <span className={`font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-300 ${hovered ? 'text-[#E61E32]' : 'text-neutral-600'}`}>
+                                <span className={`font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-300 ${hovered ? 'text-[#E61E32]' : 'text-neutral-400'}`}>
                                     {String(index + 1).padStart(2, '0')} / {project.category}
                                 </span>
-                                <span className="font-mono text-[10px] text-neutral-700">
+                                <span className="font-mono text-[10px] text-neutral-400">
                                     {project.year}
                                 </span>
                             </div>
@@ -236,7 +236,7 @@ function ProjectCard({
                                 </motion.h3>
                             </div>
 
-                            <p className="font-mono text-xs text-neutral-600 mb-5 group-hover:text-neutral-500 transition-colors">
+                            <p className="font-mono text-xs text-neutral-400 mb-5 group-hover:text-neutral-500 transition-colors">
                                 {project.tech}
                             </p>
 
@@ -273,14 +273,14 @@ function ProjectCard({
 
                         {/* Bottom CTA */}
                         <div className="mt-auto pt-5 flex justify-between items-end relative z-10 border-t border-white/[0.04]">
-                            <span className={`font-mono text-[10px] uppercase tracking-widest transition-colors duration-300 ${hovered ? 'text-[#E61E32]' : 'text-neutral-600'}`}>
+                            <span className={`font-mono text-[10px] uppercase tracking-widest transition-colors duration-300 ${hovered ? 'text-[#E61E32]' : 'text-neutral-400'}`}>
                                 View Project
                             </span>
                             <motion.svg
                                 animate={{ x: hovered ? 4 : 0, y: hovered ? -4 : 0 }}
                                 transition={{ duration: 0.2 }}
                                 width="12" height="12" viewBox="0 0 12 12" fill="none"
-                                className={`transition-colors duration-300 ${hovered ? 'text-[#E61E32]' : 'text-neutral-600'}`}
+                                className={`transition-colors duration-300 ${hovered ? 'text-[#E61E32]' : 'text-neutral-400'}`}
                             >
                                 <path d="M1 11L11 1M11 1H3M11 1V9" stroke="currentColor" strokeWidth="1" strokeLinecap="square" />
                             </motion.svg>

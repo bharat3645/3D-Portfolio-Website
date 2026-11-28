@@ -97,9 +97,9 @@ function ResumePicker() {
                                     <span className="font-mono text-sm text-white group-hover:text-accent-primary transition-colors">
                                         {r.label}
                                     </span>
-                                    <span className="font-mono text-[10px] text-white/30 tracking-wide">{r.sub}</span>
+                                    <span className="font-mono text-[10px] text-white/60 tracking-wide">{r.sub}</span>
                                 </span>
-                                <span className="text-white/25 group-hover:text-accent-primary group-hover:translate-y-0.5 transition-all" aria-hidden="true">
+                                <span className="text-white/60 group-hover:text-accent-primary group-hover:translate-y-0.5 transition-all" aria-hidden="true">
                                     ↓
                                 </span>
                             </a>
@@ -204,10 +204,10 @@ export function FinalCTA() {
             {/* Footer */}
             <div className="absolute bottom-8 left-0 right-0 px-6 md:px-12 z-10">
                 <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left pt-6 border-t border-white/[0.04]">
-                    <span className="font-mono text-[10px] text-white/25 uppercase tracking-widest">
+                    <span className="font-mono text-[10px] text-white/60 uppercase tracking-widest">
                         © 2026 404ghost · Bharat Singh Parihar
                     </span>
-                    <span className="font-mono text-[10px] text-white/15 uppercase tracking-widest">
+                    <span className="font-mono text-[10px] text-white/60 uppercase tracking-widest">
                         Built with Next.js · StringTune · Three.js
                     </span>
                 </div>

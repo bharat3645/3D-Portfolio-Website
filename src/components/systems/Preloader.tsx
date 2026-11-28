@@ -50,7 +50,7 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
             initial={{ opacity: 1 }}
             exit={{ opacity: 0, y: -32 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[9999] bg-bg-void flex flex-col justify-between p-12 pointer-events-none"
+            className="preloader fixed inset-0 z-[9999] bg-bg-void flex flex-col justify-between p-12 pointer-events-none"
         >
             {/* Center: Progress & Label */}
             <div className="flex flex-col items-center justify-center h-full">

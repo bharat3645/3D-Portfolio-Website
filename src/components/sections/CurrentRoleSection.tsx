@@ -8,7 +8,7 @@ const [nextent, astraon] = portfolioData.experience;
 function CurrentRole() {
     return (
         <div className="w-full py-12">
-            <p className="font-mono text-xs text-white/50 tracking-widest uppercase mb-8">Now</p>
+            <h2 className="font-mono text-xs text-white/60 tracking-widest uppercase mb-8">Now</h2>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
                 <RoleBlock role={nextent} />

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, Inter_Tight, Oswald, Playfair_Display } from 'next/font/google';
 import { Toaster } from "@/components/ui/toaster";
 import './globals.css';
@@ -40,6 +40,13 @@ const playfair = Playfair_Display({
 // Export metadata from centralized config
 export const metadata: Metadata = siteMetadata;
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: '#050505',
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -48,12 +55,15 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${interTight.variable} ${oswald.variable} ${playfair.variable}`}>
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
         {/* Persistent entity graph — Person + WebSite (every page) */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
         />
+        {/* Without JavaScript: no preloader, and reveal-on-scroll content shows at rest. */}
+        <noscript>
+          <style>{'.preloader{display:none!important}[style*="opacity:0"]{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
       </head>
       <body className="antialiased bg-bg-void text-text-primary selection:bg-accent-primary selection:text-bg-void">
         <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-[9999] px-4 py-2 bg-white text-black font-mono">

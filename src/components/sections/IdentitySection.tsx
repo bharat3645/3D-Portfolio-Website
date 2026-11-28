@@ -80,7 +80,7 @@ export function IdentitySection() {
                         "X is a ..." entity statement, and reads as professional. */}
                     <p className="font-mono text-[11px] tracking-[0.28em] uppercase text-accent-primary mb-5">
                         Bharat Singh Parihar
-                        <span className="text-white/25 mx-2">—</span>
+                        <span className="text-white/60 mx-2">—</span>
                         <span className="text-white/50">AI Engineer</span>
                     </p>
 
@@ -125,7 +125,7 @@ export function IdentitySection() {
 
             {/* Ambient Label */}
             <div className="absolute left-6 bottom-12 hidden md:block">
-                <span className="font-mono text-[9px] text-neutral-600 tracking-widest uppercase">
+                <span className="font-mono text-[9px] text-neutral-400 tracking-widest uppercase">
                     Based in India · Available Worldwide
                 </span>
             </div>

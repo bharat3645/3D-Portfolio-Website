@@ -78,10 +78,10 @@ export function BlogPreviewSection() {
                             <Link
                                 href="/blog"
                                 data-cursor="hover"
-                                className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/25 hover:text-[#E61E32] transition-colors duration-300 flex items-center gap-3 group"
+                                className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/60 hover:text-[#E61E32] transition-colors duration-300 flex items-center gap-3 group"
                             >
                                 <span>All logs</span>
-                                <svg width="16" height="6" viewBox="0 0 16 6" fill="none" className="group-hover:translate-x-1 transition-transform duration-300">
+                                <svg aria-hidden="true" width="16" height="6" viewBox="0 0 16 6" fill="none" className="group-hover:translate-x-1 transition-transform duration-300">
                                     <path d="M0 3h14M10 1l4 2-4 2" stroke="currentColor" strokeWidth="0.8"/>
                                 </svg>
                             </Link>
@@ -106,7 +106,7 @@ export function BlogPreviewSection() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.4 }}
-                            className="group flex items-center gap-4 font-mono text-[10px] tracking-[0.3em] uppercase text-white/30 hover:text-white/70 transition-colors duration-300"
+                            className="group flex items-center gap-4 font-mono text-[10px] tracking-[0.3em] uppercase text-white/60 hover:text-white/70 transition-colors duration-300"
                             data-cursor="hover"
                         >
                             <span className="w-8 h-px bg-white/15 group-hover:w-14 group-hover:bg-white/40 transition-all duration-500" />
@@ -157,9 +157,9 @@ function BlogCard({ post, index }: { post: typeof blogPosts[0]; index: number })
 
                 {/* Meta */}
                 <div className="flex items-center gap-3 mb-3">
-                    <span className="font-mono text-[9px] text-white/25 tracking-widest">{post.date}</span>
+                    <span className="font-mono text-[9px] text-white/60 tracking-widest">{post.date}</span>
                     <span className="w-px h-3 bg-white/10" />
-                    <span className="font-mono text-[9px] text-white/25 tracking-widest">{post.readTime}</span>
+                    <span className="font-mono text-[9px] text-white/60 tracking-widest">{post.readTime}</span>
                 </div>
 
                 {/* Title */}
@@ -175,7 +175,7 @@ function BlogCard({ post, index }: { post: typeof blogPosts[0]; index: number })
                 </div>
 
                 {/* Excerpt */}
-                <p className="text-white/35 text-sm font-light leading-relaxed line-clamp-2">
+                <p className="text-white/60 text-sm font-light leading-relaxed line-clamp-2">
                     {post.excerpt}
                 </p>
             </Link>

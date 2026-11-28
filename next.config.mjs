@@ -58,6 +58,20 @@ const nextConfig = {
         ];
     },
 
+    async rewrites() {
+        const wantsMd = [{ type: 'header', key: 'accept', value: '.*text/markdown.*' }];
+        return {
+            beforeFiles: [
+                { source: '/index.md', destination: '/md' },
+                { source: '/work/:id.md', destination: '/md/work/:id' },
+                { source: '/blog/:slug.md', destination: '/md/blog/:slug' },
+                { source: '/', has: wantsMd, destination: '/md' },
+                { source: '/work/:id', has: wantsMd, destination: '/md/work/:id' },
+                { source: '/blog/:slug', has: wantsMd, destination: '/md/blog/:slug' },
+            ],
+        };
+    },
+
     async headers() {
         return [
             {
@@ -68,6 +82,11 @@ const nextConfig = {
                     { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
                     { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
                 ],
+            },
+            {
+                // Pages negotiate HTML vs Markdown on Accept.
+                source: '/((?!_next|api|md).*)',
+                headers: [{ key: 'Vary', value: 'Accept' }],
             },
             {
                 source: '/sw.js',

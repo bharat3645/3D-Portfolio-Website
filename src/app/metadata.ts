@@ -19,9 +19,8 @@ const brand = personal.handle;
 const role = personal.title;
 
 const siteDescription =
-    `${fullName} is an AI Engineer at Nextent Labs and co-founder of Astraon Labs, building LLM and agent systems, ` +
-    `Go and Python backends, and React front ends. Cut AI inference cost 58–65% with a model-routing harness. ` +
-    `1 Springer Nature Q1 paper, 3 Scopus-indexed IEEE papers and an Indian patent application.`;
+    `AI engineer working on LLM agents, AI security and post-quantum cryptography. ` +
+    `Springer Q1 and IEEE papers, an Indian patent application, open-source security tools.`;
 
 const ogImage = `${siteUrl}/og-image.png`;
 const headshot = `${siteUrl}/Photo.jpeg`;
@@ -41,7 +40,7 @@ const sameAs = [
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
     title: {
-        default: `${fullName} — AI Engineer | LLM Agents, Go & Python Backends`,
+        default: `${fullName} — AI Engineer and AI Security`,
         template: `%s | ${fullName}`,
     },
     description: siteDescription,
@@ -71,7 +70,7 @@ export const metadata: Metadata = {
     category: 'technology',
     alternates: {
         canonical: '/',
-        types: { 'text/plain': `${siteUrl}/llms.txt` },
+        types: { 'text/markdown': `${siteUrl}/index.md` },
     },
 
     openGraph: {

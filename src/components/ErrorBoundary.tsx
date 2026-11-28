@@ -46,6 +46,7 @@ export class ErrorBoundary extends Component<Props, State> {
                         <div className="mb-6">
                             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-accent-crimson/10 flex items-center justify-center">
                                 <svg
+                                    aria-hidden="true"
                                     className="w-8 h-8 text-accent-crimson"
                                     fill="none"
                                     viewBox="0 0 24 24"

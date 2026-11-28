@@ -24,21 +24,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${siteUrl}/work/${project.id}`;
   return {
     title: `${project.title} — Case Study`,
-    description: project.tagline,
+    description: describe(project),
     alternates: { canonical: url },
     keywords: project.techStack,
     openGraph: {
         type: 'article',
         title: `${project.title} — ${fullName}`,
-        description: project.tagline,
+        description: describe(project),
         url,
-        ...(project.image ? { images: [{ url: project.image, width: 1200, height: 630, alt: project.title }] } : {}),
+        images: [{ url: `${siteUrl}/og-image.png`, width: 1200, height: 630, alt: `${project.title} by ${fullName}` }],
     },
     twitter: {
         card: 'summary_large_image',
         title: `${project.title} — ${fullName}`,
-        description: project.tagline,
-        ...(project.image ? { images: [project.image] } : {}),
+        description: describe(project),
+        images: [`${siteUrl}/og-image.png`],
     },
   };
 }
@@ -70,7 +70,7 @@ export default function ProjectPage({ params }: Props) {
   ];
 
   return (
-    <article className="min-h-screen bg-bg-void pt-32 pb-24">
+    <article id="main-content" tabIndex={-1} className="min-h-screen bg-bg-void pt-32 pb-24 focus:outline-none">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -144,14 +144,7 @@ export default function ProjectPage({ params }: Props) {
 
                 {/* Long Description (Markdown-like) */}
                 <div className="prose prose-invert prose-lg max-w-none">
-                     {project.longDescription?.split('\n').map((line, i) => {
-                        if (line.trim().startsWith('## ')) return <h2 key={i} className="text-2xl font-bold mt-8 mb-4 text-white font-oswald">{line.replace('## ', '')}</h2>;
-                        if (line.trim().startsWith('### ')) return <h3 key={i} className="text-xl font-bold mt-6 mb-3 text-white">{line.replace('### ', '')}</h3>;
-                        if (line.trim().startsWith('- ')) return <li key={i} className="text-muted-foreground ml-4 mb-2">{line.replace('- ', '')}</li>;
-                        if (line.trim().match(/^\d+\./)) return <li key={i} className="text-muted-foreground ml-4 mb-2">{line.replace(/^\d+\.\s/, '')}</li>;
-                        if (line.trim() === '') return <br key={i} />;
-                        return <p key={i} className="text-muted-foreground mb-4 leading-relaxed">{line}</p>;
-                    })}
+                    {renderMarkdown(project.longDescription ?? '')}
                 </div>
 
                  {/* Architecture & Tech Stack */}
@@ -225,4 +218,55 @@ export default function ProjectPage({ params }: Props) {
       </div>
     </article>
   );
+}
+
+// Meta description (≤ 160 chars) from the project's own fields.
+function describe(p: { tagline: string; solution: string }) {
+  const text = `${p.tagline}. ${p.solution}`;
+  return text.length <= 158 ? text : text.slice(0, 155).replace(/\s+\S*$/, '') + '…';
+}
+
+// Inline markdown: **bold** and `code`.
+function inline(text: string, key: string) {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean).map((part, i) => {
+    if (part.startsWith('**')) return <strong key={`${key}-${i}`} className="text-white font-semibold">{part.slice(2, -2)}</strong>;
+    if (part.startsWith('`')) return <code key={`${key}-${i}`} className="font-mono text-sm text-white/90">{part.slice(1, -1)}</code>;
+    return part;
+  });
+}
+
+// Block markdown: ## / ### headings, - and 1. lists grouped into real lists, paragraphs.
+function renderMarkdown(md: string) {
+  const out: React.ReactNode[] = [];
+  let list: { ordered: boolean; items: string[] } | null = null;
+  const flush = () => {
+    if (!list) return;
+    const { ordered, items } = list;
+    const Tag = ordered ? 'ol' : 'ul';
+    const k = out.length;
+    out.push(
+      <Tag key={`l${k}`} className={`${ordered ? 'list-decimal' : 'list-disc'} pl-6 mb-6 space-y-2 text-muted-foreground`}>
+        {items.map((it, i) => <li key={i}>{inline(it, `li${k}-${i}`)}</li>)}
+      </Tag>,
+    );
+    list = null;
+  };
+  md.split('\n').forEach((raw, i) => {
+    const line = raw.trim();
+    const ul = line.match(/^- (.*)/);
+    const ol = line.match(/^\d+\.\s+(.*)/);
+    if (ul || ol) {
+      const ordered = !!ol;
+      if (!list || list.ordered !== ordered) { flush(); list = { ordered, items: [] }; }
+      list.items.push((ul ?? ol)![1]);
+      return;
+    }
+    flush();
+    if (!line) return;
+    if (line.startsWith('### ')) out.push(<h3 key={i} className="text-xl font-bold mt-6 mb-3 text-white">{inline(line.slice(4), `h${i}`)}</h3>);
+    else if (line.startsWith('## ')) out.push(<h2 key={i} className="text-2xl font-bold mt-8 mb-4 text-white font-oswald">{inline(line.slice(3), `h${i}`)}</h2>);
+    else out.push(<p key={i} className="text-muted-foreground mb-4 leading-relaxed">{inline(line, `p${i}`)}</p>);
+  });
+  flush();
+  return out;
 }

@@ -122,7 +122,7 @@ export function ContactSection() {
                       <FormItem>
                         <FormLabel className="text-white/80">Name</FormLabel>
                         <FormControl>
-                          <Input placeholder="John Doe" {...field} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus:border-accent-primary" />
+                          <Input placeholder="John Doe" {...field} className="bg-white/5 border-white/10 text-white placeholder:text-white/60 focus:border-accent-primary" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -135,7 +135,7 @@ export function ContactSection() {
                       <FormItem>
                         <FormLabel className="text-white/80">Email</FormLabel>
                         <FormControl>
-                          <Input placeholder="john@example.com" {...field} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus:border-accent-primary" />
+                          <Input placeholder="john@example.com" {...field} className="bg-white/5 border-white/10 text-white placeholder:text-white/60 focus:border-accent-primary" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -151,7 +151,7 @@ export function ContactSection() {
                       <FormControl>
                         <Textarea 
                           placeholder="Tell me about your project..." 
-                          className="min-h-[150px] bg-white/5 border-white/10 text-white placeholder:text-white/20 focus:border-accent-primary resize-none" 
+                          className="min-h-[150px] bg-white/5 border-white/10 text-white placeholder:text-white/60 focus:border-accent-primary resize-none" 
                           {...field} 
                         />
                       </FormControl>

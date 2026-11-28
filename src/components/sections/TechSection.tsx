@@ -41,7 +41,7 @@ function MarqueeRow({ items, reverse = false, paused = false }: { items: typeof 
         <div className={`marquee-track ${reverse ? 'marquee-track--reverse' : ''} ${paused ? 'marquee-paused' : ''}`}>
             <div className="marquee-content">
                 {doubled.map((tech, i) => (
-                    <div key={`${tech.name}-${i}`} className="marquee-item" data-cursor="hover">
+                    <div key={`${tech.name}-${i}`} className="marquee-item" data-cursor="hover" aria-hidden={i >= items.length || undefined}>
                         <div className="marquee-item-icon">
                             <Image
                                 src={tech.icon}

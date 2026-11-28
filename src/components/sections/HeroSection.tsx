@@ -26,8 +26,16 @@ export function HeroSection() {
         // On reduced-motion / data-saver / weak devices, skip the heavy Spline scene
         // entirely (static hero). The asset is preserved — just not loaded here.
         if (detectQuality() === 'low') return;
-        const id = setTimeout(() => setSplineMounted(true), 1800);
-        return () => clearTimeout(id);
+        // The Spline runtime is ~560 KB and was most of the 6.4 s mobile blocking
+        // time. Load it only on wide screens with a mouse, once the page is idle.
+        if (!window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches) return;
+        const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+        let idleId: number | undefined;
+        const t = setTimeout(() => {
+            if (w.requestIdleCallback) idleId = w.requestIdleCallback(() => setSplineMounted(true), { timeout: 4000 });
+            else setSplineMounted(true);
+        }, 2500);
+        return () => { clearTimeout(t); if (idleId !== undefined) w.cancelIdleCallback?.(idleId); };
     }, []);
 
     const handleSplineLoad = useCallback((_app: Application) => {
@@ -38,7 +46,7 @@ export function HeroSection() {
         <section
             id="hero"
             ref={ref}
-            className="relative min-h-screen w-full overflow-hidden bg-[#050505]"
+            className="relative min-h-svh w-full overflow-hidden bg-[#050505]"
             aria-label="Hero section"
         >
             <a
@@ -125,11 +133,11 @@ export function HeroSection() {
                 data-cursor="hover"
             >
                 <div className="relative w-8 h-8 rounded-full overflow-hidden border border-white/12 bg-white/5 flex-shrink-0">
-                    <Image src="/logo.jpg" alt="Bharat Singh Parihar — 404ghost logo" fill sizes="32px" className="object-cover" priority />
+                    <Image src="/logo.jpg" alt="" width={32} height={32} className="object-cover w-8 h-8" priority />
                 </div>
                 <div className="hidden sm:flex flex-col gap-[1px]">
                     <span className="font-mono text-[8px] tracking-[0.35em] uppercase text-white/50">Bharat Singh Parihar</span>
-                    <span className="font-mono text-[7px] tracking-[0.28em] uppercase text-white/20">AI Engineer</span>
+                    <span className="font-mono text-[7px] tracking-[0.28em] uppercase text-white/60">AI Engineer</span>
                 </div>
             </motion.div>
 
@@ -153,7 +161,7 @@ export function HeroSection() {
                                 style={{ background: '#E61E32' }}
                                 aria-hidden="true"
                             />
-                            <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.42em] uppercase text-white/35">
+                            <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.42em] uppercase text-white/60">
                                 Bharat Singh Parihar &nbsp;·&nbsp; Available for Work
                             </span>
                         </motion.div>
@@ -170,8 +178,8 @@ export function HeroSection() {
 
                     {/* Role line + animated rule — gives the wordmark immediate context */}
                     <motion.div
-                        initial={{ opacity: 0, y: 14 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        initial={{ y: 14 }}
+                        animate={{ y: 0 }}
                         transition={{ duration: 0.9, delay: 0.95, ease: EASE }}
                         className="mt-7 md:mt-9 flex items-center gap-4 md:gap-6 flex-wrap"
                     >
@@ -179,7 +187,7 @@ export function HeroSection() {
                             AI Engineer
                         </span>
                         <span className="hidden sm:block h-px w-10 md:w-16 bg-gradient-to-r from-[#E61E32]/60 to-transparent flex-shrink-0" />
-                        <span className="font-mono text-[10px] sm:text-xs tracking-[0.3em] uppercase text-white/35">
+                        <span className="font-mono text-[10px] sm:text-xs tracking-[0.3em] uppercase text-white/60">
                             LLM Agents · Go &amp; Python Backends · AI Security
                         </span>
                     </motion.div>
@@ -187,8 +195,8 @@ export function HeroSection() {
 
                 {/* ── FOOTER ROW ── */}
                 <motion.div
-                    initial={{ opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ y: 18 }}
+                    animate={{ y: 0 }}
                     transition={{ duration: 0.9, delay: 1.25, ease: EASE }}
                     className="flex flex-col md:flex-row md:items-end justify-between gap-8 pt-8 pb-14 md:pb-16"
                 >
@@ -204,7 +212,7 @@ export function HeroSection() {
                     <div className="flex flex-row md:flex-col gap-5 md:gap-[14px] items-start md:items-end flex-shrink-0">
                         <Magnetic strength={0.35}>
                             <a href="#work" data-cursor="cta" data-cursor-label="VIEW" className="group flex items-center gap-3">
-                                <span className="font-mono text-[10px] tracking-[0.28em] uppercase text-white/38 group-hover:text-white/80 transition-colors duration-300">
+                                <span className="font-mono text-[10px] tracking-[0.28em] uppercase text-white/60 group-hover:text-white/80 transition-colors duration-300">
                                     View Work
                                 </span>
                                 <span className="block h-px bg-white/18 group-hover:bg-white/60 transition-all duration-500"
@@ -217,9 +225,9 @@ export function HeroSection() {
                         <Magnetic strength={0.35}>
                             <a href="#contact" data-cursor="cta" data-cursor-label="TALK" className="group flex items-center gap-3">
                                 <span className="font-mono text-[10px] tracking-[0.28em] uppercase transition-colors duration-300"
-                                      style={{ color: 'rgba(230,30,50,0.6)' }}
+                                      style={{ color: 'rgba(255,92,108,0.95)' }}
                                       onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = '#E61E32')}
-                                      onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = 'rgba(230,30,50,0.6)')}
+                                      onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = 'rgba(255,92,108,0.95)')}
                                 >
                                     Get in Touch
                                 </span>
@@ -248,7 +256,7 @@ export function HeroSection() {
                     className="w-px h-10 bg-gradient-to-b from-white/20 to-transparent origin-top"
                 />
                 <span
-                    className="font-mono text-[7px] tracking-[0.5em] uppercase text-white/18 mt-1"
+                    className="font-mono text-[7px] tracking-[0.5em] uppercase text-white/60 mt-1"
                     style={{ writingMode: 'vertical-rl' }}
                 >
                     Scroll

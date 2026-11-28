@@ -83,7 +83,6 @@ export const portfolioData = {
                 "Real-time contextual responses",
                 "Knowledge graph reasoning"
             ],
-            github: "https://github.com/bharat3645",
             featured: true,
             image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2000&auto=format&fit=crop",
             longDescription: `
@@ -124,7 +123,6 @@ We implemented a multi-agent system using LangGraph where specialized agents han
                 "Zero data sharing required",
                 "Privacy-preserving ML"
             ],
-            github: "https://github.com/bharat3645",
             featured: true,
             image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2000&auto=format&fit=crop",
             longDescription: `
@@ -195,6 +193,7 @@ We used Next.js with Wagmi and Viem for seamless wallet connection and contract 
                 "Enhanced security",
                 "Reduced computational overhead"
             ],
+            github: "https://github.com/bharat3645/pbl",
             featured: true,
             image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2000&auto=format&fit=crop",
             longDescription: `
@@ -228,6 +227,7 @@ The one-pass workflow significantly reduces encryption time compared to traditio
                 "MCDM-enhanced reliability"
             ],
             research: "Summer Research Internship - PGDAV College, University of Delhi",
+            github: "https://github.com/bharat3645/Real-and-fake-face-distinction",
             featured: true,
             image: "https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?q=80&w=2000&auto=format&fit=crop",
             longDescription: `
@@ -257,7 +257,6 @@ We didn't rely on a single model. We used an ensemble approach where MCDM algori
                 "15% fewer false positives",
                 "Reproducible containerised inference"
             ],
-            github: "https://github.com/bharat3645",
             featured: true,
             image: "https://images.unsplash.com/photo-1559757175-5700dde675bc?q=80&w=2000&auto=format&fit=crop",
             longDescription: `
@@ -288,7 +287,7 @@ A containerised brain-tumor detector for MRI scans built on YOLOv8 and PyTorch, 
                 "Handwriting never leaves the device",
                 "Works offline once loaded"
             ],
-            github: "https://github.com/bharat3645",
+            github: "https://github.com/bharat3645/NeuroOCR",
             featured: true,
             image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=2000&auto=format&fit=crop",
             longDescription: `
@@ -350,7 +349,6 @@ Access to physical books remains a challenge for the visually impaired. This com
                 "Edge processing keeps raw video local",
                 "Real-time analytics"
             ],
-            github: "https://github.com/bharat3645",
             featured: true,
             image: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?q=80&w=2000&auto=format&fit=crop",
             longDescription: `

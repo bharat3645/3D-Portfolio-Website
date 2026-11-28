@@ -15,11 +15,13 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
 function Counter({ value, suffix, inView, delay = 0 }: { value: number; suffix: string; inView: boolean; delay?: number }) {
-    const [count, setCount] = useState(0);
+    // Starts at the final value so the server HTML (and no-JS readers) show it.
+    const [count, setCount] = useState(value);
     const rafRef = useRef(0);
 
     useEffect(() => {
         if (!inView) return;
+        if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
         const duration = 1500;
         let startTs = 0;
         const tick = (ts: number) => {
