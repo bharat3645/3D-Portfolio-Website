@@ -1,10 +1,7 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { portfolioData } from '@/data/portfolioData';
-import { SectionHeading } from '@/components/ui/TextReveal';
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { SectionHeading, rv } from '@/components/ui/TextReveal';
 const SELF = 'B. S. Parihar';
 const { research, patent, personal } = portfolioData;
 
@@ -17,29 +14,23 @@ export function ResearchSection() {
                 subtext="Where my engineering and my research meet: making AI systems that act on the world safe to trust."
             />
 
-            <p className="mb-14 text-sm text-white/70 border-l border-[#E61E32] pl-4">
+            <p className="rv mb-14 text-sm text-white/70 border-l border-[#E61E32] pl-4">
                 <time dateTime="2026-11">{personal.update.date}</time>: {personal.update.text}
             </p>
 
             <h3 id="research-heading" className="sr-only">Research interests</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-20">
                 {research.interests.map((r, i) => (
-                    <motion.div
-                        key={r.title}
-                        initial={{ y: 20 }}
-                        whileInView={{ y: 0 }}
-                        viewport={{ once: true, margin: '-60px' }}
-                        transition={{ duration: 0.8, delay: i * 0.08, ease: EASE }}
-                    >
+                    <div key={r.title} className="rv" style={rv(i)}>
                         <p className="text-[#E61E32] text-sm mb-3 tabular-nums">0{i + 1}</p>
                         <h4 className="font-display text-xl font-bold text-white mb-3 [text-wrap:balance]">{r.title}</h4>
                         <p className="text-neutral-400 leading-relaxed">{r.text}</p>
-                    </motion.div>
+                    </div>
                 ))}
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-14">
-                <div>
+                <div className="rv">
                     <h3 className="font-display text-2xl font-bold text-white mb-8">Publications</h3>
                     <ol className="space-y-8">
                         {research.citations.map((c) => (
@@ -78,7 +69,7 @@ export function ResearchSection() {
                     </a>
                 </div>
 
-                <aside className="border border-white/[0.08] p-7 self-start">
+                <aside className="rv border border-white/[0.08] p-7 self-start" style={rv(1)}>
                     <h3 className="font-display text-lg font-bold text-white mb-4">Patent</h3>
                     <p className="text-neutral-300 leading-relaxed mb-4">{patent.title}</p>
                     <dl className="text-sm text-neutral-400 space-y-1">

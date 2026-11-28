@@ -3,7 +3,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { Magnetic } from '@/components/ui/Magnetic';
-import { TextReveal, WordReveal } from '@/components/ui/TextReveal';
+import { WordReveal, rv } from '@/components/ui/TextReveal';
 import { useRef, useState, useEffect } from 'react';
 
 // Only load Earth when section enters viewport — prevents GPU hang
@@ -54,7 +54,7 @@ function ResumePicker() {
 
     return (
         <div ref={wrapRef} className="relative">
-            <Magnetic strength={0.35}>
+            <Magnetic strength={0.35} className="w-full">
                 <button
                     type="button"
                     onClick={() => setOpen((o) => !o)}
@@ -168,7 +168,7 @@ export function FinalCTA() {
         >
             {/* Earth — mounted lazily on scroll proximity */}
             {earthMounted && (
-                <div className="absolute inset-0 z-0 h-full w-full opacity-22 pointer-events-none">
+                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0 w-[min(96vw,860px)] aspect-square pointer-events-none">
                     <EarthCanvas active={earthActive} />
                 </div>
             )}
@@ -187,28 +187,18 @@ export function FinalCTA() {
                 />
 
                 <WordReveal
+                    as="h2"
                     text="Let's build something ambitious."
                     className="justify-center mb-6"
                     wordClass="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight pb-2"
-                    stagger={0.07}
                 />
 
-                <div style={{ overflow: 'hidden' }} className="mb-12">
-                    <TextReveal delay={0.4}>
-                        <p className="text-base md:text-lg text-neutral-400 leading-relaxed max-w-2xl mx-auto">
-                            Professors, hiring teams and clients: email is the fastest way to reach me.
-                        </p>
-                    </TextReveal>
-                </div>
+                <p className="rv mb-12 text-base md:text-lg text-neutral-400 leading-relaxed max-w-2xl mx-auto" style={rv(2, '180px')}>
+                    Professors, hiring teams and clients: email is the fastest way to reach me.
+                </p>
 
                 {/* Magnetic CTA buttons */}
-                <motion.div
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                    className="flex flex-col sm:flex-row gap-4 mb-24 justify-center flex-wrap items-stretch"
-                >
+                <div className="rv flex flex-col sm:flex-row gap-4 mb-24 justify-center flex-wrap items-stretch" style={rv(2, '160px')}>
                     <Magnetic strength={0.35}>
                         <a
                             href={CTA_BUTTONS[0].href}
@@ -235,7 +225,7 @@ export function FinalCTA() {
                             </a>
                         </Magnetic>
                     ))}
-                </motion.div>
+                </div>
             </div>
 
             {/* Footer */}

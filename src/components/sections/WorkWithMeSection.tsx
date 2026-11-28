@@ -1,10 +1,7 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { portfolioData } from '@/data/portfolioData';
-import { SectionHeading } from '@/components/ui/TextReveal';
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { SectionHeading, rv } from '@/components/ui/TextReveal';
 const { personal, contact, services, research } = portfolioData;
 
 const mail = (subject: string) => `mailto:${personal.email}?subject=${encodeURIComponent(subject)}`;
@@ -54,13 +51,10 @@ export function WorkWithMeSection() {
             />
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {paths.map((p, i) => (
-                    <motion.article
+                    <article
                         key={p.who}
-                        initial={{ y: 24 }}
-                        whileInView={{ y: 0 }}
-                        viewport={{ once: true, margin: '-60px' }}
-                        transition={{ duration: 0.8, delay: i * 0.08, ease: EASE }}
-                        className="border border-white/[0.08] p-8 flex flex-col min-w-0 hover:border-[#E61E32]/40 transition-colors duration-300"
+                        style={rv(i)}
+                        className="rv border border-white/[0.08] p-8 flex flex-col min-w-0 hover:border-[#E61E32]/40 transition-colors duration-300"
                     >
                         <p className="text-sm text-[#ff5c6c] mb-3">For {p.who.toLowerCase()}</p>
                         <h3 className="font-display text-2xl font-bold text-white mb-4 [text-wrap:balance]">{p.title}</h3>
@@ -85,7 +79,7 @@ export function WorkWithMeSection() {
                                 </a>
                             ))}
                         </div>
-                    </motion.article>
+                    </article>
                 ))}
             </div>
         </section>

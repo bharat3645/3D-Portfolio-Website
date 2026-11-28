@@ -1,10 +1,7 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { portfolioData } from '@/data/portfolioData';
-import { SectionHeading } from '@/components/ui/TextReveal';
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { SectionHeading, rv } from '@/components/ui/TextReveal';
 
 export function SecurityToolsSection() {
     return (
@@ -17,13 +14,10 @@ export function SecurityToolsSection() {
 
             <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.06] border border-white/[0.06]">
                 {portfolioData.openSource.map((t, i) => (
-                    <motion.li
+                    <li
                         key={t.name}
-                        initial={{ y: 16 }}
-                        whileInView={{ y: 0 }}
-                        viewport={{ once: true, margin: '-40px' }}
-                        transition={{ duration: 0.7, delay: (i % 3) * 0.06, ease: EASE }}
-                        className="group relative bg-[#070707] p-7 flex flex-col min-w-0 hover:bg-[#0c0c0c] transition-colors duration-300"
+                        style={rv(i % 3)}
+                        className="rv group relative bg-[#070707] p-7 flex flex-col min-w-0 hover:bg-[#0c0c0c] transition-colors duration-300"
                     >
                         <div className="flex items-baseline justify-between gap-4 mb-4">
                             <h3 className="font-mono text-lg text-white break-words min-w-0">{t.name}</h3>
@@ -37,14 +31,14 @@ export function SecurityToolsSection() {
                                 target="_blank"
                                 rel="noopener"
                                 className="text-sm text-white/70 hover:text-white underline underline-offset-4 decoration-white/20 after:absolute after:inset-0"
-                                aria-label={`${t.name} on GitHub`}
+                                aria-label={`View on GitHub: ${t.name}`}
                             >
                                 View on GitHub
                             </a>
                         ) : (
                             <span className="text-sm text-neutral-400">Private repository</span>
                         )}
-                    </motion.li>
+                    </li>
                 ))}
             </ul>
         </section>

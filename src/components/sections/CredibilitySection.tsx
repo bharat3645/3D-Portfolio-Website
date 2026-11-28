@@ -173,7 +173,7 @@ const SectionLabel = ({ children }: { children: React.ReactNode }) => (
 
 const CertGroup = ({ title, children }: { title: string, children: React.ReactNode }) => (
     <div>
-        <h5 className="font-mono text-[10px] text-text-muted uppercase tracking-widest mb-4 opacity-70">{title}</h5>
+        <h5 className="font-mono text-[10px] text-text-muted uppercase tracking-widest mb-4">{title}</h5>
         <ul className="space-y-3">{children}</ul>
     </div>
 );

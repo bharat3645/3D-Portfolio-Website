@@ -1,71 +1,49 @@
-'use client';
+import type { CSSProperties, ElementType, ReactNode } from 'react';
 
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+/*
+ * Scroll-linked reveals. The browser drives these from the scroll position on
+ * the compositor (CSS `animation-timeline: view()`, see globals.css), so they
+ * move in lockstep with the page, cost no JavaScript while scrolling, and can
+ * never be caught half-drawn once an element is fully on screen. Browsers
+ * without scroll-driven animations, and reduced-motion users, get static content.
+ */
 
-const EASE = [0.16, 1, 0.3, 1] as const;
+type Vars = CSSProperties & { '--i'?: number; '--rv-d'?: string };
 
-// ─── Single line reveal (overflow:hidden mask) ───────────────────────────────
-interface TextRevealProps {
-    children: React.ReactNode;
-    delay?: number;
-    className?: string;
-    duration?: number;
+/** Stagger index → style. */
+export const rv = (i = 0, distance?: string): Vars => ({ '--i': i, ...(distance ? { '--rv-d': distance } : {}) });
+
+export function Reveal({
+    children, i = 0, as: Tag = 'div', className = '', distance,
+}: { children: ReactNode; i?: number; as?: ElementType; className?: string; distance?: string }) {
+    return <Tag className={`rv ${className}`} style={rv(i, distance)}>{children}</Tag>;
 }
 
-export function TextReveal({ children, delay = 0, className = '', duration = 0.9 }: TextRevealProps) {
-    const ref = useRef<HTMLDivElement>(null);
-    const inView = useInView(ref, { once: true, margin: '-60px' });
+/** Kept for existing call sites: a block that rises into place. `delay` (s) maps to stagger steps. */
+export function TextReveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string; duration?: number }) {
+    return <div className={`rv ${className}`} style={rv(Math.round(delay * 5))}>{children}</div>;
+}
 
+/** Word-by-word rise. Words are plain inline-blocks (no clipping masks), so no frame ever shows cut-off text. */
+export function WordReveal({
+    text, className = '', wordClass = '', as: Tag = 'div', start = 0,
+}: { text: string; className?: string; wordClass?: string; as?: ElementType; start?: number; delay?: number; stagger?: number }) {
+    const words = text.split(' ');
     return (
-        <div ref={ref} style={{ overflow: 'hidden', display: 'block' }}>
-            <motion.div
-                className={className}
-                initial={{ y: '110%' }}
-                animate={inView ? { y: '0%' } : {}}
-                transition={{ duration, delay, ease: EASE }}
-            >
-                {children}
-            </motion.div>
-        </div>
-    );
-}
-
-// ─── Word-by-word stagger reveal ─────────────────────────────────────────────
-interface WordRevealProps {
-    text: string;
-    delay?: number;
-    className?: string;
-    wordClass?: string;
-    stagger?: number;
-}
-
-export function WordReveal({ text, delay = 0, className = '', wordClass = '', stagger = 0.06 }: WordRevealProps) {
-    const ref = useRef<HTMLDivElement>(null);
-    const inView = useInView(ref, { once: true, margin: '-60px' });
-
-    return (
-        <div ref={ref} className={`flex flex-wrap ${className}`}>
-            {/* The word gap lives on each word so it is measured in the heading's own
-                font size (a gap on this wrapper used the body size and words ran together). */}
-            {text.split(' ').map((word, i, all) => (
-                <span key={i} style={{ overflow: 'hidden', display: 'inline-block' }}>
-                    <motion.span
-                        className={wordClass}
-                        style={{ display: 'block', paddingRight: i < all.length - 1 ? '0.24em' : undefined }}
-                        initial={{ y: '110%' }}
-                        animate={inView ? { y: '0%' } : {}}
-                        transition={{ duration: 0.85, delay: delay + i * stagger, ease: EASE }}
-                    >
-                        {word}
-                    </motion.span>
+        <Tag className={`flex flex-wrap ${className}`}>
+            {words.map((word, i) => (
+                <span
+                    key={i}
+                    className={`rv-w ${wordClass}`}
+                    style={{ ...rv(start + i), paddingRight: i < words.length - 1 ? '0.24em' : undefined }}
+                >
+                    {word}
                 </span>
             ))}
-        </div>
+        </Tag>
     );
 }
 
-// ─── Label + Heading combo (StringTune site pattern) ─────────────────────────
 interface SectionHeadingProps {
     label: string;
     heading: string;
@@ -74,46 +52,22 @@ interface SectionHeadingProps {
     delay?: number;
 }
 
-export function SectionHeading({ label, heading, subtext, align = 'center', delay = 0 }: SectionHeadingProps) {
-    const ref = useRef<HTMLDivElement>(null);
-    const inView = useInView(ref, { once: true, margin: '-60px' });
+export function SectionHeading({ label, heading, subtext, align = 'center' }: SectionHeadingProps) {
     const center = align === 'center';
-
     return (
-        <div ref={ref} className={`mb-16 ${center ? 'text-center' : ''}`}>
-            {/* Label slide */}
-            <div style={{ overflow: 'hidden', display: 'inline-block' }}>
-                <motion.p
-                    className="font-mono text-[10px] text-[#E61E32] tracking-[0.35em] uppercase mb-5"
-                    initial={{ y: '110%' }}
-                    animate={inView ? { y: '0%' } : {}}
-                    transition={{ duration: 0.7, delay, ease: EASE }}
-                >
-                    {label}
-                </motion.p>
-            </div>
-
-            {/* Heading word reveal */}
+        <div className={`mb-16 ${center ? 'text-center' : ''}`}>
+            <p className="rv font-mono text-[10px] text-[#E61E32] tracking-[0.35em] uppercase mb-5">{label}</p>
             <WordReveal
+                as="h2"
                 text={heading}
-                delay={delay + 0.1}
+                start={1}
                 className={center ? 'justify-center' : ''}
                 wordClass="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-500 tracking-tight pb-2"
-                stagger={0.07}
             />
-
-            {/* Subtext */}
             {subtext && (
-                <div style={{ overflow: 'hidden' }} className="mt-5">
-                    <motion.p
-                        className="text-neutral-400 text-base md:text-lg font-light max-w-2xl mx-auto"
-                        initial={{ y: '110%' }}
-                        animate={inView ? { y: '0%' } : {}}
-                        transition={{ duration: 0.8, delay: delay + 0.35, ease: EASE }}
-                    >
-                        {subtext}
-                    </motion.p>
-                </div>
+                <p className="rv mt-5 text-neutral-400 text-base md:text-lg font-light max-w-2xl mx-auto" style={rv(3)}>
+                    {subtext}
+                </p>
             )}
         </div>
     );

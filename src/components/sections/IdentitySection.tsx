@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { rv } from '@/components/ui/TextReveal';
 import Image from 'next/image';
 import { useRef } from 'react';
 
@@ -34,16 +34,12 @@ function IdentityPhoto() {
     };
 
     return (
-        <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        <div
             ref={outerRef}
             onMouseMove={onMove}
             onMouseEnter={onEnter}
             onMouseLeave={onLeave}
-            className="relative w-full max-w-md aspect-[3/4] group"
+            className="rv relative w-full max-w-md aspect-[3/4] group"
             data-cursor="view"
             data-cursor-label="HELLO"
         >
@@ -63,7 +59,7 @@ function IdentityPhoto() {
                 {/* Crimson edge that catches on tilt */}
                 <div className="absolute inset-0 rounded-sm ring-1 ring-inset ring-white/0 group-hover:ring-accent-primary/20 transition-all duration-500 pointer-events-none" />
             </div>
-        </motion.div>
+        </div>
     );
 }
 
@@ -85,12 +81,8 @@ export function IdentitySection() {
                     </p>
 
                     {/* Subtle Fade for Headline */}
-                    <motion.h2
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, ease: "easeOut" }}
-                        className="font-display text-3xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8"
+                    <h2
+                        className="rv font-display text-3xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8"
                     >
                         <span className="text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-400">
                             I don’t just write code.
@@ -99,17 +91,17 @@ export function IdentitySection() {
                         <span className="text-neutral-500">
                             I engineer systems.
                         </span>
-                    </motion.h2>
+                    </h2>
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-                        className="max-w-xl text-base md:text-lg text-neutral-400 leading-relaxed font-body font-light text-justify"
+                    <p
+                        className="rv max-w-xl text-base md:text-lg text-neutral-400 leading-relaxed font-body font-light"
+                        style={rv(1)}
                     >
                         I&apos;m an AI engineer at Nextent Labs and co-founder of Astraon Labs, a healthcare software company. I build LLM and agent systems, Go and Python backends and React front ends, and I research what keeps them safe: <span className="text-white">least-privilege tool use for agents</span>, injection defence and <span className="text-white">post-quantum cryptography</span>. The same work shows up three ways: shipped code, open-source security tools, and peer-reviewed papers.
-                    </motion.div>
+                    </p>
+                    <p className="rv mt-8 font-mono text-[10px] text-neutral-400 tracking-[0.25em] uppercase" style={rv(2)}>
+                        Based in India · Available worldwide
+                    </p>
 
                     {/* Removed decorative line for seamless look */}
                 </div>
@@ -121,12 +113,6 @@ export function IdentitySection() {
 
             </div>
 
-            {/* Ambient Label */}
-            <div className="absolute left-6 bottom-12 hidden md:block">
-                <span className="font-mono text-[9px] text-neutral-400 tracking-widest uppercase">
-                    Based in India · Available Worldwide
-                </span>
-            </div>
 
         </section>
     );

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
+import { BlogCover, categoryAccent } from '@/components/graphics/BlogCover';
 import { motion } from 'framer-motion';
 import { blogPosts } from '@/data/blog-posts';
 import { ArrowRight, Calendar, Clock, Tag } from 'lucide-react';
@@ -34,16 +34,11 @@ export default function BlogPage() {
               className="group relative flex flex-col h-full bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-accent-primary/50 transition-colors"
             >
               <div className="relative aspect-video overflow-hidden">
-                <Image
-                  src={post.image}
-                  alt={post.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover transform group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors" />
+                <div className="absolute inset-0 transform group-hover:scale-105 transition-transform duration-500">
+                  <BlogCover slug={post.slug} accent={categoryAccent(post.category)} index={index} label={post.title} />
+                </div>
                 <div className="absolute top-4 left-4">
-                  <span className="px-3 py-1 text-xs font-medium text-black bg-white/90 backdrop-blur-md rounded-full">
+                  <span className="px-3 py-1 text-xs font-medium text-black bg-white/90 rounded-full">
                     {post.category}
                   </span>
                 </div>

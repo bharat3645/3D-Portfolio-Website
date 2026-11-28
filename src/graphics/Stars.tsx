@@ -4,110 +4,85 @@ import { useEffect, useRef } from 'react';
 import { useMotion } from '@/hooks/useMotion';
 import { detectQuality, prefersReducedMotion } from '@/hooks/useQuality';
 
-interface Star {
-    x: number; y: number;
-    size: number; opacity: number; speed: number;
+/*
+ * Star field, drawn once and moved by the compositor.
+ *
+ * Two depth layers are painted a single time into canvases twice the viewport
+ * height (the pattern repeats, so the loop is seamless). CSS animations drift
+ * them downward at different speeds (parallax depth); nothing is redrawn per
+ * frame. Scrolling fast stretches the field vertically (a light "warp") through
+ * one transform on the wrapper, written only while the scroll speed changes.
+ */
+
+const LAYERS = [
+    { cls: 'stars-far', density: 0.55, size: [0.3, 1.0], alpha: [0.12, 0.45] },
+    { cls: 'stars-near', density: 0.45, size: [0.7, 1.6], alpha: [0.25, 0.7] },
+] as const;
+
+function paint(canvas: HTMLCanvasElement, W: number, H: number, count: number, size: readonly number[], alpha: readonly number[]) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * 2 * dpr);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.scale(dpr, dpr);
+    ctx.fillStyle = '#fff';
+    for (let i = 0; i < count; i++) {
+        const x = Math.random() * W;
+        const y = Math.random() * H;
+        const s = size[0] + Math.random() * (size[1] - size[0]);
+        ctx.globalAlpha = alpha[0] + Math.random() * (alpha[1] - alpha[0]);
+        ctx.fillRect(x, y, s, s);
+        ctx.fillRect(x, y + H, s, s); // second copy for the seamless loop
+    }
 }
 
-const StarField = () => {
-    const canvasRef = useRef<HTMLCanvasElement>(null);
+export function StarsCanvas() {
+    const wrapRef = useRef<HTMLDivElement>(null);
+    const refs = [useRef<HTMLCanvasElement>(null), useRef<HTMLCanvasElement>(null)];
     const { state, subscribe } = useMotion();
     const stateRef = useRef(state);
     stateRef.current = state;
 
     useEffect(() => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        // DPR-scaled backing store so stars are crisp on HiDPI (were half-res upscaled).
-        // W/H stay in CSS pixels so density + placement math is unchanged.
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        let W = window.innerWidth;
-        let H = window.innerHeight;
-        const sizeCanvas = () => {
-            canvas.width = W * dpr;
-            canvas.height = H * dpr;
-            canvas.style.width = W + 'px';
-            canvas.style.height = H + 'px';
-            // Assigning canvas.width resets the context transform — re-apply DPR scale.
-            ctx.scale(dpr, dpr);
-        };
-        sizeCanvas();
-
-        // Star density scales with device capability tier.
         const q = detectQuality();
-        const mult = q === 'high' ? 1 : q === 'med' ? 0.6 : 0.4;
-        const base = W < 768 ? 80 : W < 1280 ? 150 : 220;
-        const starCount = Math.round(base * mult);
-        const stars: Star[] = Array.from({ length: starCount }, () => ({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            size: Math.random() * 1.4 + 0.2,
-            opacity: Math.random() * 0.55 + 0.1,
-            speed: (Math.random() * 0.12 + 0.04) * 0.4, // per frame at 60fps (was tuned for 24fps)
-        }));
-
-        const paint = (warp: number) => {
-            ctx.clearRect(0, 0, W, H);
-            ctx.fillStyle = '#fff';
-            for (const s of stars) {
-                s.y += s.speed * warp;
-                if (s.y > H) { s.y = 0; s.x = Math.random() * W; }
-                ctx.globalAlpha = s.opacity;
-                // Streak length eases with scroll speed instead of snapping at a threshold.
-                ctx.fillRect(s.x, s.y, s.size, s.size + Math.max(0, warp - 1) * s.speed * 2);
-            }
-            ctx.globalAlpha = 1;
+        const mult = q === 'high' ? 1 : q === 'med' ? 0.65 : 0.45;
+        let lastW = 0;
+        const draw = () => {
+            const W = window.innerWidth, H = window.innerHeight;
+            if (Math.abs(W - lastW) < 40 && lastW) return; // ignore mobile URL-bar height jitter
+            lastW = W;
+            const base = W < 768 ? 90 : W < 1280 ? 160 : 240;
+            LAYERS.forEach((l, i) => {
+                const c = refs[i].current;
+                if (c) paint(c, W, H, Math.round(base * l.density * mult), l.size, l.alpha);
+            });
         };
-
-        const onResize = () => {
-            W = window.innerWidth;
-            H = window.innerHeight;
-            sizeCanvas();
-        };
+        draw();
+        let t: ReturnType<typeof setTimeout>;
+        const onResize = () => { clearTimeout(t); t = setTimeout(draw, 200); };
         window.addEventListener('resize', onResize, { passive: true });
 
-        // Reduced motion: paint a single static starfield, never animate.
-        if (prefersReducedMotion()) {
-            ctx.clearRect(0, 0, W, H);
-            stars.forEach(s => {
-                ctx.fillStyle = `rgba(255,255,255,${s.opacity})`;
-                ctx.fillRect(s.x, s.y, s.size, s.size);
+        let unsub = () => {};
+        if (!prefersReducedMotion()) {
+            let warp = 0, written = 0;
+            unsub = subscribe(() => {
+                const v = Math.abs(stateRef.current.scrollVelocity || 0);
+                warp += (Math.min(v * 0.012, 0.22) - warp) * 0.1;
+                if (Math.abs(warp - written) < 0.002) return;
+                written = warp;
+                if (wrapRef.current) wrapRef.current.style.transform = warp < 0.003 ? '' : `scaleY(${(1 + warp).toFixed(3)})`;
             });
-            return () => window.removeEventListener('resize', onResize);
         }
-
-        // Animate on the shared rAF tick at display rate, so the field moves in
-        // step with the scroll (a 24fps cap read as stutter next to 60fps scrolling).
-        // Warp is smoothed so streaks grow and fade instead of popping.
-        let warp = 1;
-        const tick = () => {
-            if (document.hidden) return;
-            const vel = Math.abs(stateRef.current.scrollVelocity || 0);
-            warp += (1 + Math.min(vel * 0.6, 8) - warp) * 0.12;
-            paint(warp);
-        };
-        const unsub = subscribe(tick);
-
-        return () => {
-            unsub();
-            window.removeEventListener('resize', onResize);
-        };
+        return () => { window.removeEventListener('resize', onResize); clearTimeout(t); unsub(); };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [subscribe]);
 
     return (
-        <canvas
-            ref={canvasRef}
-            className="w-full h-full absolute inset-0 pointer-events-none"
-            aria-hidden="true"
-        />
+        <div ref={wrapRef} className="stars-wrap absolute inset-0 pointer-events-none" aria-hidden="true">
+            {LAYERS.map((l, i) => (
+                <canvas key={l.cls} ref={refs[i]} className={`stars-layer ${l.cls}`} />
+            ))}
+        </div>
     );
-};
-
-export const StarsCanvas = () => (
-    <div className="w-full h-full absolute inset-0 pointer-events-none">
-        <StarField />
-    </div>
-);
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Suspense, lazy, useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
 import { DecodeText } from '@/components/ui/DecodeText';
@@ -15,9 +15,6 @@ const NAV_ITEMS = ['Research', 'Work', 'Blog', 'Contact'];
 
 export function HeroSection() {
     const ref = useRef<HTMLElement>(null);
-    const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-    const titleY = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
-    const contentOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
     const [splineMounted, setSplineMounted] = useState(false);
     const [splineReady, setSplineReady] = useState(false);
@@ -81,7 +78,7 @@ export function HeroSection() {
         <section
             id="hero"
             ref={ref}
-            className="relative min-h-svh w-full overflow-hidden bg-[#050505]"
+            className="hero-tl relative min-h-svh w-full overflow-hidden bg-[#050505]"
             aria-label="Hero section"
         >
             <a
@@ -114,9 +111,13 @@ export function HeroSection() {
                 aria-hidden="true"
             />
 
-            {/* ─── SPLINE — right-side robot, bigger + pushed further right ─── */}
+            {/* ─── SPLINE — right-side robot. Positioned in the same centred frame as the
+                text so they stay together on ultrawide screens; drifts slower than the
+                text on the way out (depth). ─── */}
+            <div className="hero-exit-slow absolute inset-0 z-[1] pointer-events-none" aria-hidden="true">
+            <div className="relative h-full max-w-[1760px] mx-auto">
             <div
-                className="absolute right-[-20%] sm:right-[-12%] md:right-[-8%] top-1/2 -translate-y-1/2 h-[80%] sm:h-[90%] w-[100%] sm:w-[70%] md:w-[60%] z-[1] mix-blend-screen pointer-events-none"
+                className="absolute right-[-20%] sm:right-[-12%] md:right-[-8%] 2xl:right-[-13%] top-1/2 -translate-y-1/2 h-[80%] sm:h-[90%] w-[100%] sm:w-[70%] md:w-[60%] 2xl:w-[52%] z-[1] pointer-events-none"
                 style={{
                     opacity: splineReady ? 0.8 : 0,
                     transition: 'opacity 1.6s cubic-bezier(0.16,1,0.3,1)',
@@ -135,7 +136,10 @@ export function HeroSection() {
                     </Suspense>
                 )}
             </div>
+            </div>
+            </div>
 
+            <div className="absolute inset-x-0 top-0 z-20"><div className="relative max-w-[1760px] mx-auto">
             {/* ─── NAV ─── */}
             <nav
                 className="absolute top-7 right-6 sm:right-10 md:right-16 z-20 flex gap-6 md:gap-10"
@@ -176,11 +180,10 @@ export function HeroSection() {
                 </div>
             </motion.div>
 
+            </div></div>
+
             {/* ─── MAIN CONTENT ─── */}
-            <motion.div
-                className="relative z-10 flex flex-col min-h-screen px-6 sm:px-10 md:px-16"
-                style={{ y: titleY, opacity: contentOpacity }}
-            >
+            <div className="hero-exit relative z-10 flex flex-col min-h-svh px-6 sm:px-10 md:px-16 max-w-[1760px] mx-auto">
 
                 {/* ── STATUS BADGE ── crimson, floats above title */}
                 <div className="pt-28 md:pt-32 pb-6 md:pb-8">
@@ -275,7 +278,7 @@ export function HeroSection() {
                         </Magnetic>
                     </div>
                 </motion.div>
-            </motion.div>
+            </div>
 
             {/* ─── SCROLL INDICATOR — right side, vertical ─── */}
             <motion.div

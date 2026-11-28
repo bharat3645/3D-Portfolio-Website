@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, Inter_Tight, Oswald, Playfair_Display } from 'next/font/google';
 import { Toaster } from "@/components/ui/toaster";
+import 'lenis/dist/lenis.css';
 import './globals.css';
 import { ClientProviders } from '@/components/providers/ClientProviders';
 import { metadata as siteMetadata, globalJsonLd } from './metadata';

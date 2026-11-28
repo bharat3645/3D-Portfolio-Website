@@ -1,120 +1,81 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
-import Lenis from '@studio-freight/lenis';
+import React, { createContext, useEffect, useRef } from 'react';
+import Lenis from 'lenis';
 
 interface MotionState {
     scrollY: number;
+    /** Scroll speed in px per frame (signed). */
     scrollVelocity: number;
-    scrollProgress: number; // 0 to 1
-    mouseX: number;
-    mouseY: number;
-    mouseVelocityX: number;
-    mouseVelocityY: number;
-    isIdle: boolean;
+    /** 0 to 1 */
+    scrollProgress: number;
     time: number;
 }
 
 interface MotionContextType {
+    /** Live values, mutated every frame. Read inside a subscriber, never during render. */
     state: MotionState;
-    lenis: Lenis | null;
-    /** Subscribe to the single shared rAF tick. Returns an unsubscribe fn. */
+    /** Subscribe to the single shared animation frame. Returns an unsubscribe function. */
     subscribe: (fn: (time: number) => void) => () => void;
 }
 
 export const MotionContext = createContext<MotionContextType | null>(null);
 
-// useMotion has been moved to @/hooks/useMotion
+/*
+ * Scrolling.
+ *
+ * Mouse wheels get Lenis smoothing: each notch glides instead of jumping. Touch
+ * screens and precision touchpads already deliver smooth, inertial input, so
+ * they scroll natively (smoothing them again is what makes trackpad scrolling
+ * feel late and floaty). Reduced-motion users get plain native scrolling.
+ */
 
-// Module-level flag: only write --mouse-x/--mouse-y to <body> while a
-// .section-spotlight section is actually hovered. Otherwise the ~30/sec writes
-// invalidate the body subtree for a gradient that's opacity:0 (paint-skipped).
-let spotlightActive = false;
-export const setSpotlightActive = (v: boolean) => { spotlightActive = v; };
-
-interface MotionProviderProps {
-    children: React.ReactNode;
+// A wheel notch reports wheelDelta in steps of 120. Touchpads report fine-grained
+// deltas. Once a touchpad-like event is seen, the next 250 ms stay native so a
+// gesture is never split between the two modes.
+let touchpadUntil = 0;
+function isTouchpad(e: WheelEvent | TouchEvent) {
+    if (!('deltaY' in e)) return false;
+    const legacy = (e as WheelEvent & { wheelDeltaY?: number }).wheelDeltaY;
+    const fine = legacy !== undefined && legacy !== 0
+        ? Math.abs(legacy) % 120 !== 0
+        : e.deltaMode === 0 && !Number.isInteger(e.deltaY);
+    const now = performance.now();
+    if (fine) touchpadUntil = now + 250;
+    return fine || now < touchpadUntil;
 }
 
-export function MotionProvider({ children }: MotionProviderProps) {
-    const [state, setState] = useState<MotionState>({
-        scrollY: 0,
-        scrollVelocity: 0,
-        scrollProgress: 0,
-        mouseX: 0,
-        mouseY: 0,
-        mouseVelocityX: 0,
-        mouseVelocityY: 0,
-        isIdle: false,
-        time: 0,
-    });
-
-    const lenisRef = useRef<Lenis | null>(null);
-    const stateRef = useRef(state); // Ref to access latest state in loops without deps
-    const lastMouseTime = useRef(0);
-    const idleTimer = useRef<NodeJS.Timeout | null>(null);
-
-    // Single shared rAF tick-bus — other systems (Stars, etc.) subscribe here
-    // instead of spinning their own requestAnimationFrame loops.
-    const tickSubs = useRef<Set<(time: number) => void>>(new Set());
+export function MotionProvider({ children }: { children: React.ReactNode }) {
+    const values = useRef<MotionState>({ scrollY: 0, scrollVelocity: 0, scrollProgress: 0, time: 0 });
+    const subs = useRef(new Set<(time: number) => void>());
     const subscribe = useRef((fn: (time: number) => void) => {
-        tickSubs.current.add(fn);
-        return () => { tickSubs.current.delete(fn); };
+        subs.current.add(fn);
+        return () => { subs.current.delete(fn); };
     }).current;
 
-    // Update ref when state changes (only for consumption, not for the loop itself mainly)
-    /* Actually, to avoid re-renders on every frame, we might NOT want to setState on every frame.
-       Instead, we can expose a REF or a subscribe mechanism. 
-       However, for Reactivity in components (like showing values), we need state.
-       But high freq updates = bad perf.
-       
-       Strategy:
-       - We will primarily allow components to read from a Ref via a getter or useFrame hook.
-       - We will ONLY trigger state updates for "Low Frequency" events (Idle change) 
-         OR if we accept that this context is for "System" access, maybe we provide a ref-based API.
-       
-       BUT, for simplicity in this "creative" mode, let's try to be smart.
-       Let's expose the REF in the context, and a subscription mechanism.
-    */
-
-    // For now, let's keep it simple: We won't trigger re-renders 60fps.
-    // We will expose the current values via a Ref in the context.
-    // Components that need 60fps animations should use `useFrame` (from R3F) or their own RAF reading this ref.
-
-    const motionValues = useRef<MotionState>({
-        scrollY: 0,
-        scrollVelocity: 0,
-        scrollProgress: 0,
-        mouseX: 0,
-        mouseY: 0,
-        mouseVelocityX: 0,
-        mouseVelocityY: 0,
-        isIdle: false,
-        time: 0,
-    });
-
     useEffect(() => {
-        // SCROLL SETUP — snappy + smooth. lerp-based (no long `duration` coast),
-        // so the viewport tracks the wheel/finger instead of gliding after input
-        // stops. This is what kills the "laggy/heavy" perception.
-        // Reduced motion: native scrolling, no smoothing.
-        if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-        const lenis = new Lenis({
-            lerp: 0.1,              // responsive catch-up; higher = snappier
-            orientation: 'vertical',
-            smoothWheel: true,
-            wheelMultiplier: 1.0, // 1:1 with native wheel distance
-            touchMultiplier: 1.5,
-            infinite: false,
-            syncTouch: false,     // native touch on mobile — no smoothing jank
-        });
-        lenisRef.current = lenis;
-        (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+        let lenis: Lenis | null = null;
+        if (!reduced) {
+            lenis = new Lenis({
+                lerp: 0.1,
+                smoothWheel: true,
+                syncTouch: false,
+                wheelMultiplier: 1,
+                autoRaf: false,
+                stopInertiaOnNavigate: true,
+                virtualScroll: ({ event }) => {
+                    if (lenis && event.type === 'wheel') lenis.options.smoothWheel = !isTouchpad(event);
+                    return true;
+                },
+            });
+            (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+        }
 
-        // In-page links glide through Lenis instead of jumping.
+        // In-page links glide to their section and update the URL hash.
         const onAnchor = (e: MouseEvent) => {
-            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+            if (!lenis || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
             const a = (e.target as HTMLElement | null)?.closest?.('a[href*="#"]') as HTMLAnchorElement | null;
             if (!a) return;
             const url = new URL(a.href, location.href);
@@ -127,75 +88,32 @@ export function MotionProvider({ children }: MotionProviderProps) {
         };
         document.addEventListener('click', onAnchor);
 
-        // MOUSE SETUP
-        const handleMouseMove = (e: MouseEvent) => {
-            const now = performance.now();
-            const dt = now - lastMouseTime.current;
-
-            motionValues.current.mouseX = e.clientX;
-            motionValues.current.mouseY = e.clientY;
-
-            // Reset idle
-            if (motionValues.current.isIdle) {
-                motionValues.current.isIdle = false;
-                // Force re-render if needed? Maybe later.
-            }
-
-            if (idleTimer.current) clearTimeout(idleTimer.current);
-            idleTimer.current = setTimeout(() => {
-                motionValues.current.isIdle = true;
-            }, 2000); // 2s idle
-
-            lastMouseTime.current = now;
-        };
-
-        window.addEventListener('mousemove', handleMouseMove);
-
-        // RAF LOOP — store ID so we can cancel on cleanup
+        // One animation frame for the whole page: Lenis first, then subscribers.
         let rafId = 0;
-        let cssFrame = 0;
-
-        function raf(time: number) {
-            lenis.raf(time);
-
-            motionValues.current.time = time;
-            motionValues.current.scrollY = window.scrollY;
-            motionValues.current.scrollVelocity = (lenis as any).velocity || 0;
-            motionValues.current.scrollProgress = lenis.progress || 0;
-
-            // Only write CSS vars every 2nd frame — halves DOM mutation cost.
-            // --scroll-y / --scroll-velocity removed: no mounted CSS consumer
-            // (scrollVelocity is still read from motionValues.current by the Stars warp).
-            // --mouse-x/y only while a spotlight section is hovered.
-            cssFrame++;
-            if (cssFrame % 2 === 0 && spotlightActive) {
-                document.body.style.setProperty('--mouse-x', `${motionValues.current.mouseX}px`);
-                document.body.style.setProperty('--mouse-y', `${motionValues.current.mouseY}px`);
-            }
-
-            // Drive all subscribers from this one loop.
-            tickSubs.current.forEach((fn) => fn(time));
-
+        let lastY = window.scrollY;
+        const raf = (time: number) => {
+            lenis?.raf(time);
+            const v = values.current;
+            v.time = time;
+            v.scrollY = window.scrollY;
+            v.scrollVelocity = lenis ? lenis.velocity : v.scrollY - lastY;
+            v.scrollProgress = lenis ? lenis.progress : 0;
+            lastY = v.scrollY;
+            subs.current.forEach((fn) => fn(time));
             rafId = requestAnimationFrame(raf);
-        }
-
+        };
         rafId = requestAnimationFrame(raf);
 
         return () => {
-            document.removeEventListener('click', onAnchor);
             cancelAnimationFrame(rafId);
-            lenis.destroy();
-            window.removeEventListener('mousemove', handleMouseMove);
-            if (idleTimer.current) clearTimeout(idleTimer.current);
+            document.removeEventListener('click', onAnchor);
+            lenis?.destroy();
+            delete (window as unknown as { __lenis?: Lenis }).__lenis;
         };
-    }, []);
+    }, [subscribe]);
 
     return (
-        <MotionContext.Provider value={{
-            state: motionValues.current, // Initial, careful using this in render
-            lenis: lenisRef.current,
-            subscribe,
-        }}>
+        <MotionContext.Provider value={{ state: values.current, subscribe }}>
             {children}
         </MotionContext.Provider>
     );

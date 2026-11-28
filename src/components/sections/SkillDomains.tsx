@@ -1,10 +1,8 @@
 'use client';
 
-import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { SectionWrapper } from '@/components/hoc';
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { rv } from '@/components/ui/TextReveal';
 
 const domains = [
     {
@@ -29,7 +27,7 @@ const domains = [
     }
 ];
 
-function DomainCard({ domain, index, inView }: { domain: typeof domains[0]; index: number; inView: boolean }) {
+function DomainCard({ domain, index }: { domain: typeof domains[0]; index: number }) {
     const outerRef = useRef<HTMLDivElement>(null);
     const innerRef = useRef<HTMLDivElement>(null);
     const shineRef = useRef<HTMLDivElement>(null);
@@ -77,10 +75,9 @@ function DomainCard({ domain, index, inView }: { domain: typeof domains[0]; inde
     };
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 36 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: index * 0.1, ease: EASE }}
+        <div
+            className="rv"
+            style={rv(index % 2)}
             ref={outerRef}
             onMouseMove={onMouseMove}
             onMouseEnter={onMouseEnter}
@@ -127,33 +124,25 @@ function DomainCard({ domain, index, inView }: { domain: typeof domains[0]; inde
                     </div>
                 </div>
             </div>
-        </motion.div>
+        </div>
     );
 }
 
 function Domains() {
-    const ref = useRef<HTMLDivElement>(null);
-    const inView = useInView(ref, { once: true, margin: '-80px' });
-
     return (
-        <div ref={ref} className="py-12 w-full">
-            <motion.div
-                initial={{ opacity: 0, y: 28 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.7, ease: EASE }}
-                className="mb-16"
-            >
+        <div className="py-12 w-full">
+            <div className="rv mb-16">
                 <p className="font-mono text-xs text-white/50 tracking-widest uppercase mb-4">
                     Technical Architecture
                 </p>
-                <h2 className="font-display text-4xl md:text-5xl font-bold text-text-primary max-w-2xl">
+                <h2 id="skills-heading" className="font-display text-4xl md:text-5xl font-bold text-text-primary max-w-2xl">
                     Breadth with structure.
                 </h2>
-            </motion.div>
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-12">
                 {domains.map((domain, index) => (
-                    <DomainCard key={index} domain={domain} index={index} inView={inView} />
+                    <DomainCard key={index} domain={domain} index={index} />
                 ))}
             </div>
         </div>

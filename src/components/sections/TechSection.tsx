@@ -36,7 +36,10 @@ const row2 = [
 ];
 
 function MarqueeRow({ items, reverse = false, paused = false }: { items: typeof row1; reverse?: boolean; paused?: boolean }) {
-    const doubled = [...items, ...items];
+    // One half of the loop must be wider than the widest screen (2560px+), or a
+    // gap shows on ultrawide monitors. Two copies per half, then doubled for the loop.
+    const half = [...items, ...items];
+    const doubled = [...half, ...half];
     return (
         <div className={`marquee-track ${reverse ? 'marquee-track--reverse' : ''} ${paused ? 'marquee-paused' : ''}`}>
             <div className="marquee-content">

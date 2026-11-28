@@ -1,21 +1,20 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { SectionWrapper } from '@/components/hoc';
-import { fadeIn } from '@/core/animation';
+import { rv } from '@/components/ui/TextReveal';
 import { portfolioData } from '@/data/portfolioData';
 
 function Experience() {
     return (
         <div className="py-12 w-full">
-            <motion.div variants={fadeIn("down", "tween", 0.1, 1)} className="mb-16">
+            <div className="rv mb-16">
                 <p className="font-mono text-xs text-white/50 tracking-widest uppercase mb-4">
                     Professional History
                 </p>
-                <h2 className="font-display text-4xl md:text-5xl font-bold text-text-primary max-w-2xl">
+                <h2 id="experience-heading" className="font-display text-4xl md:text-5xl font-bold text-text-primary max-w-2xl">
                     Engineering Experience
                 </h2>
-            </motion.div>
+            </div>
 
             <div className="space-y-16 ml-3 md:ml-0 pl-8 md:pl-0">
 
@@ -59,10 +58,7 @@ function Experience() {
 }
 
 const ExperienceItem = ({ role, org, date, type, bullets, index }: { role: string, org: string, date: string, type: string, bullets: string[], index: number }) => (
-    <motion.div
-        variants={fadeIn("up", "spring", index * 0.2, 0.75)}
-        className="relative group"
-    >
+    <div className="rv relative group" style={rv(index % 2)}>
         {/* Timeline Dot */}
         <div className="absolute -left-[37px] md:-left-4 top-2 w-3 h-3 rounded-full bg-bg-void group-hover:bg-accent-primary transition-colors duration-300" />{/* Removed border for seamless look */}
 
@@ -88,7 +84,7 @@ const ExperienceItem = ({ role, org, date, type, bullets, index }: { role: strin
                 </li>
             ))}
         </ul>
-    </motion.div>
+    </div>
 );
 
 export const ExperienceSection = SectionWrapper(Experience, "experience");

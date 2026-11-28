@@ -3,11 +3,8 @@
    CUSTOM CURSOR SYSTEM
    =================================== */
 
-@media (pointer: fine) {
-  *, *::before, *::after {
-    cursor: none !important;
-  }
-}
+/* The system cursor stays visible: a JS-drawn replacement always trails the
+   hand by a frame or more and reads as lag. The ring below is a follower. */
 
 .cursor-dot {
   position: fixed;
@@ -162,20 +159,20 @@
   display: flex;
   overflow: hidden;
   width: 100%;
-  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  /* No mask-image: a mask over continuously moving content is re-rendered as an
+     offscreen pass every frame. The .marquee-fade-left/right overlays give the edge fade. */
 }
 
 .marquee-content {
   display: flex;
   gap: 0;
-  animation: marquee-scroll 35s linear infinite;
+  animation: marquee-scroll 70s linear infinite;
   width: max-content;
   will-change: transform;
 }
 
 .marquee-track--reverse .marquee-content {
-  animation: marquee-scroll-reverse 38s linear infinite;
+  animation: marquee-scroll-reverse 76s linear infinite;
 }
 
 .marquee-track:hover .marquee-content {
@@ -311,7 +308,7 @@
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.62);
   font-weight: 400;
 }
 

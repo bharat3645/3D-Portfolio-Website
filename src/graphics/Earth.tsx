@@ -29,8 +29,11 @@ const Earth = () => {
 
 export const EarthCanvas = ({ active = true }: { active?: boolean }) => {
     // DPR ceiling by device tier; PerformanceMonitor adapts live within that range.
+    // Never render above the screen's own pixel density (a fixed dpr of 2 on a
+    // 1x ultrawide drew 8.8 million pixels a frame), and at most 1.5x anywhere.
     const q = detectQuality();
-    const ceiling = q === 'high' ? 2 : q === 'med' ? 1.5 : 1;
+    const device = typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1;
+    const ceiling = Math.min(device, q === 'high' ? 1.5 : q === 'med' ? 1.25 : 1);
     const [dpr, setDpr] = useState(ceiling);
 
     return (

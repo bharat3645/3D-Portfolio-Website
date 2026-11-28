@@ -1,13 +1,10 @@
 'use client';
 
-import { motion, useInView } from 'framer-motion';
 import { useState, useRef } from 'react';
 import Link from 'next/link';
 import { ArchitectureDiagram } from '@/components/graphics/ArchitectureDiagram';
 import { portfolioData } from '@/data/portfolioData';
-import { SectionHeading } from '@/components/ui/TextReveal';
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { SectionHeading, rv } from '@/components/ui/TextReveal';
 
 const projects = portfolioData.featuredProjects.filter((p) => p.highlight).map((p, i) => ({
     id: p.id,
@@ -24,12 +21,8 @@ const projects = portfolioData.featuredProjects.filter((p) => p.highlight).map((
 }));
 
 export function WorkSection() {
-    const sectionRef = useRef<HTMLElement>(null);
-    const isInView = useInView(sectionRef, { once: true, margin: '-100px' });
-
     return (
         <section
-            ref={sectionRef}
             id="work"
             className="py-16 px-6 md:px-12 w-full max-w-screen-2xl mx-auto relative"
         >
@@ -58,7 +51,6 @@ export function WorkSection() {
                             key={project.id}
                             project={project}
                             index={index}
-                            isInView={isInView}
                         />
                     ))}
                 </div>
@@ -92,11 +84,9 @@ function MoreProjects() {
 function ProjectCard({
     project,
     index,
-    isInView,
 }: {
     project: typeof projects[0];
     index: number;
-    isInView: boolean;
 }) {
     const cardRef = useRef<HTMLDivElement>(null);
     const innerRef = useRef<HTMLDivElement>(null);
@@ -153,12 +143,7 @@ function ProjectCard({
     };
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1, delay: index * 0.08, ease: EASE }}
-            className="h-full"
-        >
+        <div className="rv h-full" style={rv(index % 2)}>
             <div
                 ref={cardRef}
                 className="h-full"
@@ -231,16 +216,9 @@ function ProjectCard({
 
                         {/* Content */}
                         <div className="relative z-10">
-                            <div style={{ overflow: 'hidden' }} className="mb-2">
-                                <motion.h3
-                                    initial={{ y: '110%' }}
-                                    animate={isInView ? { y: 0 } : {}}
-                                    transition={{ duration: 0.8, delay: index * 0.08 + 0.2, ease: EASE }}
-                                    className="font-display text-3xl md:text-4xl font-bold text-neutral-200 group-hover:text-white transition-colors duration-300 tracking-tight"
-                                >
-                                    {project.title}
-                                </motion.h3>
-                            </div>
+                            <h3 className="mb-2 font-display text-3xl md:text-4xl font-bold text-neutral-200 group-hover:text-white transition-colors duration-300 tracking-tight">
+                                {project.title}
+                            </h3>
 
                             <p className="font-mono text-xs text-neutral-400 mb-5 group-hover:text-neutral-400 transition-colors">
                                 {project.tech}
@@ -282,14 +260,13 @@ function ProjectCard({
                             <span className={`font-mono text-[10px] uppercase tracking-widest transition-colors duration-300 ${hovered ? 'text-[#E61E32]' : 'text-neutral-400'}`}>
                                 View Project
                             </span>
-                            <motion.svg
-                                animate={{ x: hovered ? 4 : 0, y: hovered ? -4 : 0 }}
-                                transition={{ duration: 0.2 }}
+                            <svg
+                                aria-hidden="true"
                                 width="12" height="12" viewBox="0 0 12 12" fill="none"
-                                className={`transition-colors duration-300 ${hovered ? 'text-[#E61E32]' : 'text-neutral-400'}`}
+                                className={`transition-[color,transform] duration-300 ${hovered ? 'text-[#E61E32] translate-x-1 -translate-y-1' : 'text-neutral-400'}`}
                             >
                                 <path d="M1 11L11 1M11 1H3M11 1V9" stroke="currentColor" strokeWidth="1" strokeLinecap="square" />
-                            </motion.svg>
+                            </svg>
                         </div>
 
                         {/* Bottom sweep line */}
@@ -304,6 +281,6 @@ function ProjectCard({
                     </div>{/* end innerRef */}
                 </Link>
             </div>
-        </motion.div>
+        </div>
     );
 }

@@ -12,7 +12,6 @@ const RING_SIZES: Record<HoverState, number> = {
 };
 
 export function CustomCursor() {
-    const dotRef = useRef<HTMLDivElement>(null);
     const ringWrapperRef = useRef<HTMLDivElement>(null);
     const mouse = useRef({ x: 0, y: 0 });
     const lerped = useRef({ x: 0, y: 0 });
@@ -24,7 +23,7 @@ export function CustomCursor() {
     const [isTouch, setIsTouch] = useState(true);
 
     useEffect(() => {
-        if (!('ontouchstart' in window)) setIsTouch(false);
+        if (window.matchMedia('(pointer: fine)').matches) setIsTouch(false);
     }, []);
 
     useEffect(() => {
@@ -47,8 +46,8 @@ export function CustomCursor() {
                 return;
             }
 
-            lerped.current.x += dx * 0.09;
-            lerped.current.y += dy * 0.09;
+            lerped.current.x += dx * 0.2;
+            lerped.current.y += dy * 0.2;
 
             if (ringWrapperRef.current) {
                 ringWrapperRef.current.style.transform =
@@ -61,10 +60,6 @@ export function CustomCursor() {
         const onMove = (e: MouseEvent) => {
             mouse.current = { x: e.clientX, y: e.clientY };
             if (!visibleRef.current) { visibleRef.current = true; setVisible(true); }
-
-            if (dotRef.current) {
-                dotRef.current.style.transform = `translate(${e.clientX - 3}px, ${e.clientY - 3}px)`;
-            }
 
             // Restart the lerp loop if it settled and stopped
             if (!rafRef.current) rafRef.current = requestAnimationFrame(animate);
@@ -113,14 +108,6 @@ export function CustomCursor() {
 
     return (
         <>
-            {/* Instant dot */}
-            <div
-                ref={dotRef}
-                aria-hidden="true"
-                className="cursor-dot"
-                style={{ opacity: visible ? 1 : 0 }}
-            />
-
             {/* Lerped ring wrapper — always 200px, centered via negative margin */}
             <div
                 ref={ringWrapperRef}
