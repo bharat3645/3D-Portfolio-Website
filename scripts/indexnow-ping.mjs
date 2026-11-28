@@ -9,7 +9,8 @@
  */
 
 const KEY = '055f17684b75cd34ffbd747c29dec8b2';
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://bharat.astraonlabs.com').replace(/\/$/, '');
+const ENV_SITE = process.env.NEXT_PUBLIC_SITE_URL;
+const SITE = (ENV_SITE && !/\.vercel\.app\/?$/.test(ENV_SITE) ? ENV_SITE : 'https://bharat.astraonlabs.com').replace(/\/$/, '');
 
 // Only ping from a real Vercel PRODUCTION deploy. Local/preview builds no-op,
 // so `npm run build` on your machine never touches the network.

@@ -7,7 +7,11 @@ import { portfolioData } from '@/data/portfolioData';
    domain). Metadata, canonical, OG, sitemap, robots, llms.txt and JSON-LD all
    read `siteUrl`, so there is exactly one place to change.
    ========================================================================== */
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://bharat.astraonlabs.com').replace(/\/$/, '');
+const CANONICAL_ORIGIN = 'https://bharat.astraonlabs.com';
+// A *.vercel.app value is a leftover from before the custom domain and is
+// ignored, so a stale env var can never point canonicals at the old host.
+const envSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const siteUrl = (envSiteUrl && !/\.vercel\.app\/?$/.test(envSiteUrl) ? envSiteUrl : CANONICAL_ORIGIN).replace(/\/$/, '');
 
 const { personal } = portfolioData;
 const fullName = personal.name;
