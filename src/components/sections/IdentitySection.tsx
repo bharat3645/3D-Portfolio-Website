@@ -81,7 +81,7 @@ export function IdentitySection() {
                     <p className="font-mono text-[11px] tracking-[0.28em] uppercase text-accent-primary mb-5">
                         Bharat Singh Parihar
                         <span className="text-white/25 mx-2">—</span>
-                        <span className="text-white/50">AI Systems Engineer</span>
+                        <span className="text-white/50">AI Engineer</span>
                     </p>
 
                     {/* Subtle Fade for Headline */}
@@ -108,8 +108,9 @@ export function IdentitySection() {
                         transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
                         className="max-w-xl text-base md:text-lg text-neutral-400 leading-relaxed font-body font-light text-justify"
                     >
-                        My work sits at the intersection of artificial intelligence, distributed systems, and product-grade engineering.
-                        I focus on building systems that are <span className="text-white">production-ready</span>, <span className="text-white">research-grounded</span>, and architecturally sound.
+                        I&apos;m an AI engineer at Nextent Labs and co-founder of Astraon Labs, a healthcare software company.
+                        I build LLM and agent systems, Go and Python backends, and React front ends, and I keep the work <span className="text-white">production-ready</span> and <span className="text-white">research-grounded</span>:
+                        one Springer Nature Q1 paper, three Scopus-indexed IEEE papers and an Indian patent application.
                     </motion.div>
 
                     {/* Removed decorative line for seamless look */}

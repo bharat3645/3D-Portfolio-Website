@@ -86,11 +86,11 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
             <div className="flex justify-between items-end">
                 <div className="font-mono text-[10px] text-text-muted/50">
                     Bharat Singh Parihar<br />
-                    AI Systems Engineer
+                    AI Engineer
                 </div>
                 <div className="font-mono text-[10px] text-text-muted/50 text-right">
-                    GenAI · Distributed Systems<br />
-                    Full-Stack Engineering
+                    LLM Agents · Go &amp; Python<br />
+                    AI Security · Full-Stack
                 </div>
             </div>
 

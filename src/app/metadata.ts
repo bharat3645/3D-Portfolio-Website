@@ -3,36 +3,33 @@ import { portfolioData } from '@/data/portfolioData';
 
 /* ============================================================================
    SINGLE SOURCE OF TRUTH
-   Set NEXT_PUBLIC_SITE_URL in your deploy env (e.g. Vercel) to your real domain.
-   Everything below — metadata, canonical, OG, sitemap, robots, JSON-LD — reads
-   from `siteUrl`, so there is exactly one place to change.
+   NEXT_PUBLIC_SITE_URL overrides the canonical origin (e.g. for a staging
+   domain). Metadata, canonical, OG, sitemap, robots, llms.txt and JSON-LD all
+   read `siteUrl`, so there is exactly one place to change.
    ========================================================================== */
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://bharat3645.vercel.app').replace(/\/$/, '');
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://bharat.astraonlabs.com').replace(/\/$/, '');
 
-const fullName = 'Bharat Singh Parihar';
-const brand = '404ghost';
-const role = 'AI Systems Engineer';
+const { personal } = portfolioData;
+const fullName = personal.name;
+const brand = personal.handle;
+const role = personal.title;
 
-// Name leads (balanced strategy) so name-searches rank to this site.
-const siteName = `${fullName} — ${role}`;
 const siteDescription =
-    `${fullName} (${brand}) is an ${role} specializing in GenAI, distributed systems, and full-stack development — ` +
-    `building production-grade AI pipelines, agentic systems, and scalable architectures. ` +
-    `5 SCOPUS-indexed publications and multiple national hackathon wins.`;
+    `${fullName} is an AI Engineer at Nextent Labs and co-founder of Astraon Labs, building LLM and agent systems, ` +
+    `Go and Python backends, and React front ends. Cut AI inference cost 58–65% with a model-routing harness. ` +
+    `1 Springer Nature Q1 paper, 3 Scopus-indexed IEEE papers and an Indian patent application.`;
 
-const ogImage = `${siteUrl}/og-image.jpg`;
+const ogImage = `${siteUrl}/og-image.png`;
 const headshot = `${siteUrl}/Photo.jpeg`;
 
-/* Verified, owner-confirmed profiles only.
-   👉 To strengthen ranking + AI-answer-engine authority, paste your real
-   Google Scholar, Instagram, Medium/dev.to URLs into this array (uncomment). */
+/* Verified, owner-confirmed profiles only. */
 const sameAs = [
-    portfolioData.personal.github,    // https://github.com/bharat3645
-    portfolioData.personal.linkedin,  // https://www.linkedin.com/in/bharat-singh-parihar/
+    personal.github,
+    personal.linkedin,
     'https://scholar.google.com/citations?user=UMDUEPgAAAAJ&hl=en',
-    'https://www.instagram.com/bh.arat_parihar/',
     'https://medium.com/@bharat3645',
-].filter(Boolean);
+    'https://www.instagram.com/bh.arat_parihar/',
+];
 
 /* ============================================================================
    PAGE METADATA
@@ -40,7 +37,7 @@ const sameAs = [
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
     title: {
-        default: `${fullName} — ${role} | GenAI & Distributed Systems`,
+        default: `${fullName} — AI Engineer | LLM Agents, Go & Python Backends`,
         template: `%s | ${fullName}`,
     },
     description: siteDescription,
@@ -49,24 +46,28 @@ export const metadata: Metadata = {
         'Bharat Singh Parihar',
         'Bharat Parihar',
         '404ghost',
-        'AI Systems Engineer',
+        'AI Engineer',
         'AI Engineer India',
-        'GenAI Engineer',
-        'Machine Learning Engineer',
-        'Distributed Systems',
-        'Full-Stack Developer',
-        'LangChain',
+        'AI Engineer Lucknow',
+        'LLM Engineer',
+        'AI Agents',
+        'Model Context Protocol',
         'GraphRAG',
-        'Agentic AI',
-        'Symbiosis Institute of Technology',
-        'Software Engineer Nagpur',
+        'Go backend developer',
+        'Temporal microservices',
+        'AI security',
+        'Nextent Labs',
+        'Astraon Labs',
+        'Astraon Labs co-founder',
+        'Symbiosis Institute of Technology Nagpur',
     ],
     authors: [{ name: fullName, url: siteUrl }],
     creator: fullName,
     publisher: fullName,
     category: 'technology',
     alternates: {
-        canonical: siteUrl,
+        canonical: '/',
+        types: { 'text/plain': `${siteUrl}/llms.txt` },
     },
 
     openGraph: {
@@ -74,19 +75,12 @@ export const metadata: Metadata = {
         firstName: 'Bharat Singh',
         lastName: 'Parihar',
         username: brand,
-        locale: 'en_US',
+        locale: 'en_IN',
         url: siteUrl,
         title: `${fullName} — ${role}`,
         description: siteDescription,
-        siteName: `${fullName} — ${brand}`,
-        images: [
-            {
-                url: ogImage,
-                width: 1200,
-                height: 630,
-                alt: `${fullName} — ${role} (${brand})`,
-            },
-        ],
+        siteName: fullName,
+        images: [{ url: ogImage, width: 1200, height: 630, alt: `${fullName} — ${role}, co-founder of Astraon Labs` }],
     },
 
     twitter: {
@@ -115,170 +109,181 @@ export const metadata: Metadata = {
 
     manifest: '/manifest.json',
 
-    // Optional: set NEXT_PUBLIC_GOOGLE_VERIFICATION to your Search Console token.
-    ...(process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION
-        ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION } }
-        : {}),
+    verification: {
+        google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || undefined,
+        other: process.env.NEXT_PUBLIC_BING_VERIFICATION
+            ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFICATION }
+            : undefined,
+    },
 };
 
 /* ============================================================================
    JSON-LD STRUCTURED DATA
-   Entity-anchored with stable @id so Google/AI engines treat it as one Person
-   entity referenced across schemas. This is the core of name-ranking + GEO/AEO.
+   One Person entity with a stable @id, referenced by every other node. This is
+   what search and answer engines use to resolve "who is Bharat Singh Parihar".
    ========================================================================== */
 const personId = `${siteUrl}/#person`;
 const websiteId = `${siteUrl}/#website`;
+const astraonId = 'https://astraonlabs.com/#organization';
+const nextentId = `${siteUrl}/#nextent-labs`;
 
-// Person — the central entity.
+export const astraonOrgSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': astraonId,
+    name: 'Astraon Labs Pvt. Ltd.',
+    alternateName: 'Astraon Labs',
+    url: 'https://astraonlabs.com',
+    description: 'Healthcare software company building products for clinics, hospitals and colleges: Mednova, InCube, Astraon Atlas and Vetflow.',
+    founder: { '@id': personId },
+    address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+};
+
 export const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     '@id': personId,
     name: fullName,
-    alternateName: brand,
+    givenName: 'Bharat Singh',
+    familyName: 'Parihar',
+    alternateName: [brand, 'Bharat Parihar'],
     url: siteUrl,
+    mainEntityOfPage: siteUrl,
     image: headshot,
     jobTitle: role,
-    description: siteDescription,
-    email: `mailto:${portfolioData.personal.email}`,
-    worksFor: {
-        '@type': 'Organization',
-        name: 'Nextent Labs',
-    },
-    alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: 'Symbiosis Institute of Technology, Nagpur',
-        sameAs: 'https://www.sitnagpur.siu.edu.in/',
-    },
+    description: personal.summary,
+    email: `mailto:${personal.email}`,
+    worksFor: [
+        { '@type': 'Organization', '@id': nextentId, name: 'Nextent Labs' },
+        { '@id': astraonId },
+    ],
+    founder: { '@id': astraonId },
+    hasOccupation: [
+        {
+            '@type': 'Occupation',
+            name: 'AI Engineer',
+            occupationLocation: { '@type': 'Country', name: 'India' },
+            skills: 'AI agents, Model Context Protocol, RAG, GraphRAG, LLM evaluation, Go, Python, Temporal, React',
+        },
+    ],
+    alumniOf: [
+        {
+            '@type': 'CollegeOrUniversity',
+            name: 'Symbiosis Institute of Technology, Nagpur',
+            url: 'https://www.sitnagpur.siu.edu.in/',
+        },
+        { '@type': 'HighSchool', name: 'Kendriya Vidyalaya, Unnao' },
+    ],
+    hasCredential: [
+        {
+            '@type': 'EducationalOccupationalCredential',
+            credentialCategory: 'degree',
+            name: 'B.Tech. (Hons.) in Computer Science Engineering, Data Science',
+            recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Symbiosis International (Deemed University)' },
+            dateCreated: '2026-06-03',
+        },
+        ...portfolioData.certifications.map((c) => ({
+            '@type': 'EducationalOccupationalCredential',
+            credentialCategory: 'certification',
+            name: c,
+        })),
+    ],
+    award: portfolioData.awards.map((a) => `${a.title} (${a.year})`),
     address: {
         '@type': 'PostalAddress',
-        addressLocality: 'Nagpur',
-        addressRegion: 'Maharashtra',
+        addressLocality: 'Lucknow',
+        addressRegion: 'Uttar Pradesh',
         addressCountry: 'IN',
     },
     nationality: { '@type': 'Country', name: 'India' },
     knowsAbout: [
-        'Artificial Intelligence',
-        'Generative AI',
+        'AI Agents',
+        'Model Context Protocol',
         'Large Language Models',
+        'LLM Evaluation',
         'Retrieval-Augmented Generation',
         'GraphRAG',
-        'Agentic AI Systems',
         'Machine Learning',
-        'Deep Learning',
-        'Distributed Systems',
-        'Federated Learning',
-        'Full-Stack Development',
-        'System Architecture',
+        'Computer Vision',
+        'Time-Series Forecasting',
+        'Geospatial Analytics',
+        'Go',
+        'Python',
+        'Temporal',
+        'Microservices',
+        'AI Security',
+        'Zero-Trust Architecture',
         'Blockchain / Web3',
     ],
     knowsLanguage: ['English', 'Hindi'],
     sameAs,
 };
 
-// WebSite — enables sitelinks + ties content to the Person publisher.
 export const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': websiteId,
     url: siteUrl,
-    name: `${fullName} — ${brand}`,
+    name: fullName,
+    alternateName: `${fullName} — ${brand}`,
     description: siteDescription,
     inLanguage: 'en',
     publisher: { '@id': personId },
     author: { '@id': personId },
 };
 
-// ProfilePage — types the homepage as a person profile (strong AEO/GEO signal).
 export const profilePageSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
+    '@id': `${siteUrl}/#profilepage`,
     url: siteUrl,
     name: `${fullName} — ${role}`,
+    dateModified: new Date().toISOString(),
     isPartOf: { '@id': websiteId },
     about: { '@id': personId },
     mainEntity: { '@id': personId },
+    primaryImageOfPage: { '@type': 'ImageObject', url: ogImage, width: 1200, height: 630 },
 };
 
-// FAQPage — wins featured snippets + feeds answer engines crisp, factual answers.
+const faq = (q: string, a: string) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+});
+
 export const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-        {
-            '@type': 'Question',
-            name: 'Who is Bharat Singh Parihar?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text:
-                    'Bharat Singh Parihar is an AI Systems Engineer from India who specializes in generative AI, ' +
-                    'distributed systems, and full-stack development. He builds production-grade AI pipelines and ' +
-                    'agentic systems, has 5 SCOPUS-indexed publications, and has won multiple national hackathons ' +
-                    'including the Smart India Hackathon 2024. He is also known online as 404ghost.',
-            },
-        },
-        {
-            '@type': 'Question',
-            name: 'What does Bharat Singh Parihar do?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text:
-                    'He designs and builds intelligent, production-ready systems — GenAI and Retrieval-Augmented ' +
-                    'Generation (RAG) pipelines, multi-agent architectures, distributed backends, and modern web ' +
-                    'applications. He works as an AI Engineer at Nextent Labs on groundwater and ' +
-                    'environmental intelligence systems.',
-            },
-        },
-        {
-            '@type': 'Question',
-            name: 'What is 404ghost?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text:
-                    '404ghost is the online handle and engineering brand of Bharat Singh Parihar, an AI Systems ' +
-                    'Engineer. It represents his portfolio of GenAI, machine learning, and full-stack engineering work.',
-            },
-        },
-        {
-            '@type': 'Question',
-            name: "What are Bharat Singh Parihar's notable projects?",
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text:
-                    'Notable projects include a real-time GenAI assistant using GraphRAG and Neo4j, a ' +
-                    'privacy-preserving federated-learning fraud detector (91% accuracy), a deepfake detection ' +
-                    'system, and GigX, a decentralized freelance marketplace built on Ethereum ' +
-                    'smart contracts.',
-            },
-        },
-        {
-            '@type': 'Question',
-            name: 'What has Bharat Singh Parihar published?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text:
-                    'He has 5 SCOPUS-indexed publications spanning deepfake detection with multi-criteria decision ' +
-                    'making, privacy-preserving federated anomaly detection, GAN-LSTM image encryption, and ' +
-                    'computer-vision accessibility systems.',
-            },
-        },
+        faq('Who is Bharat Singh Parihar?',
+            'Bharat Singh Parihar is an AI Engineer from Lucknow, India. He works at Nextent Labs and is a co-founder of ' +
+            'Astraon Labs Pvt. Ltd., a healthcare software company. He builds LLM and agent systems, Go and Python backends, ' +
+            'and React front ends. He is known online as 404ghost.'),
+        faq('Where does Bharat Singh Parihar work?',
+            'Since August 2026 he has been an AI Engineer at Nextent Labs, building GroundWatch, a groundwater field-data ' +
+            'platform for a government customer integrated with HydroGeoSenZ. He also co-founded Astraon Labs in 2026. ' +
+            'From December 2025 to July 2026 he was an AI/ML Developer at RnR Consulting Pvt. Ltd. in Delhi.'),
+        faq('What is Astraon Labs?',
+            'Astraon Labs Pvt. Ltd. is a registered healthcare software company co-founded by Bharat Singh Parihar. Its ' +
+            'products are Mednova (doctor-facing medical AI, in development), InCube (ICU vital monitoring), Astraon Atlas ' +
+            '(3D anatomy for colleges) and Vetflow (veterinary clinic software).'),
+        faq('What are Bharat Singh Parihar\'s notable achievements?',
+            'He cut AI inference cost by 58% on large tasks and 65% on small tasks with a 5-module model-routing harness, ' +
+            'and held false positives under 1% across 13+ national and financial identifiers in a zero-trust endpoint agent ' +
+            'written in Go. He won the GDSC Hackathon (2023) and placed 3rd at the BITS Pilani Web 3.0 Hackathon (2025) with GigX.'),
+        faq('What has Bharat Singh Parihar published?',
+            'One journal paper in a Springer Nature Q1 journal (2026), three Scopus-indexed IEEE conference papers ' +
+            '(ICISCT 2024 and ICPCT 2025), two book chapters, and Indian patent application 202621033605 on groundwater ' +
+            'level analysis and prediction using machine learning and time-series analysis, of which he is a co-inventor.'),
+        faq('Where did Bharat Singh Parihar study?',
+            'He holds a B.Tech. (Hons.) in Computer Science Engineering with Data Science from Symbiosis Institute of ' +
+            'Technology, Nagpur (2022–2026, conferred 3 June 2026, CGPA 7.78/10).'),
+        faq('Is Bharat Singh Parihar open to new roles?',
+            'Yes. He is open to onsite roles in India, remote roles, and roles abroad with visa sponsorship. ' +
+            `Contact: ${personal.email}.`),
     ],
 };
 
-// CreativeWork — the portfolio itself.
-export const creativeWorkSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    name: `${fullName} Portfolio (${brand})`,
-    author: { '@id': personId },
-    description: siteDescription,
-    url: siteUrl,
-    image: ogImage,
-    genre: 'Portfolio',
-    keywords: 'AI, GenAI, Machine Learning, Distributed Systems, Full-Stack, Portfolio',
-};
-
-// ItemList of featured projects → richer entity coverage + project discovery.
 export const portfolioSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -286,19 +291,11 @@ export const portfolioSchema = {
     itemListElement: portfolioData.featuredProjects.map((project, index) => ({
         '@type': 'ListItem',
         position: index + 1,
-        item: {
-            '@type': 'SoftwareSourceCode',
-            name: project.title,
-            description: project.tagline,
-            url: `${siteUrl}/work/${project.id}`,
-            ...(project.image ? { image: project.image } : {}),
-            programmingLanguage: project.techStack,
-            author: { '@id': personId },
-        },
+        url: `${siteUrl}/work/${project.id}`,
+        name: project.title,
     })),
 };
 
-// Helper: BreadcrumbList for sub-pages (blog posts, case studies).
 export function breadcrumbSchema(trail: { name: string; url: string }[]) {
     return {
         '@context': 'https://schema.org',
@@ -312,7 +309,6 @@ export function breadcrumbSchema(trail: { name: string; url: string }[]) {
     };
 }
 
-// Helper: Article schema for blog posts.
 export function articleSchema(post: {
     title: string;
     excerpt: string;
@@ -338,19 +334,10 @@ export function articleSchema(post: {
     };
 }
 
-// Persistent entity graph — safe on EVERY page (reinforces the Person entity site-wide).
-export const globalJsonLd = [
-    structuredData,
-    websiteSchema,
-];
+// Site-wide entity graph.
+export const globalJsonLd = [structuredData, websiteSchema, astraonOrgSchema];
 
-// Homepage-only — ProfilePage/FAQ/ItemList describe the home document specifically,
-// so they must NOT leak onto blog posts / case studies.
-export const homeOnlyJsonLd = [
-    profilePageSchema,
-    faqSchema,
-    portfolioSchema,
-    creativeWorkSchema,
-];
+// Homepage-only nodes.
+export const homeOnlyJsonLd = [profilePageSchema, faqSchema, portfolioSchema];
 
-export { siteUrl, fullName, brand, role };
+export { siteUrl, fullName, brand, role, siteDescription, personId };

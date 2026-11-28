@@ -1,129 +1,64 @@
 /**
- * Portfolio Data - Extracted from Resume, GitHub, and LinkedIn
- * Sources:
- * - Resume: BSP-AI_ML_Resume.pdf + BSP-FullStack_Resume.pdf
- * - GitHub: https://github.com/bharat3645
- * - LinkedIn: https://www.linkedin.com/in/bharat-singh-parihar/
+ * Portfolio Data — single source of truth for site copy.
+ * Source: Bharat_Parihar_Master_Resume.pdf (Nov 2026), GitHub, LinkedIn.
+ * Keep claims here identical to the resume; do not add unverified metrics.
  */
 
 export const portfolioData = {
     personal: {
         name: "Bharat Singh Parihar",
-        title: "AI Systems Engineer",
-        subtitle: "GenAI • Distributed Systems • Full-Stack",
-        tagline: "Building production-ready AI pipelines, real-time GenAI systems, and scalable architectures.",
-        location: "Symbiosis Institute of Technology, Nagpur",
+        handle: "404ghost",
+        title: "AI Engineer",
+        subtitle: "LLM Agents • Go & Python Backends • AI Security",
+        tagline: "AI engineer building LLM and agent systems, Go and Python backends, and React front ends.",
+        summary: "AI engineer with about one year of experience building LLM and agent systems, Go and Python backends, and React front ends. Cut AI inference cost 58% to 65% with a model-routing harness and held false positives under 1% in a zero-trust endpoint agent. Co-founder of Astraon Labs, a healthcare software company. 1 Springer Nature Q1 paper, 3 Scopus-indexed IEEE papers and an Indian patent application.",
+        location: "Lucknow, India",
+        availability: "Open to onsite roles in India, remote roles, and roles abroad with visa sponsorship",
         email: "bharat3645@gmail.com",
         phone: "+91 9451747691",
+        website: "https://bharat.astraonlabs.com",
         github: "https://github.com/bharat3645",
         linkedin: "https://www.linkedin.com/in/bharat-singh-parihar/",
+        company: "https://astraonlabs.com",
         quickStats: {
-            publications: 5,
-            hackathonWins: 5,
-            leadership: "CSI Chapter Chair"
+            publications: 4,
+            patents: 1,
+            hackathonPodiums: 3,
         }
     },
 
     skillDomains: [
         {
             id: "genai",
-            title: "GenAI & Agentic Systems",
-            description: "Building intelligent systems with LLMs, RAG, and multi-agent architectures",
+            title: "AI Agents & LLM Systems",
+            description: "Agents with tool use, MCP servers, RAG and GraphRAG pipelines, and LLM evaluation",
             icon: "brain",
-            technologies: [
-                "LangChain",
-                "LangGraph",
-                "OpenAI",
-                "GraphRAG",
-                "Vector Databases",
-                "FAISS",
-                "Neo4j",
-                "Prompt Engineering",
-                "Agent Orchestration"
-            ],
-            capabilities: [
-                "Multi-criterial AI assistants",
-                "Knowledge graph integration",
-                "Real-time GenAI systems",
-                "Agentic workflows"
-            ]
+            technologies: ["AI Agents", "Model Context Protocol (MCP)", "RAG", "GraphRAG", "LangChain", "LangGraph", "FAISS", "LLM Evaluation", "Prompt Engineering", "Claude Code"],
+            capabilities: ["Model routing for inference cost", "Agent tool use and orchestration", "Knowledge-graph retrieval", "LLM evaluation harnesses"]
         },
         {
             id: "ml-dl",
-            title: "Machine Learning & Deep Learning",
-            description: "Advanced ML models, computer vision, and privacy-preserving AI",
+            title: "Machine Learning & Computer Vision",
+            description: "Deep learning, computer vision and time-series forecasting",
             icon: "cpu",
-            technologies: [
-                "PyTorch",
-                "TensorFlow",
-                "Keras",
-                "YOLOv8",
-                "CNNs",
-                "GANs",
-                "LSTM",
-                "Federated Learning",
-                "Scikit-learn",
-                "NumPy",
-                "Pandas"
-            ],
-            capabilities: [
-                "Object detection & classification",
-                "Deepfake detection",
-                "Medical imaging analysis",
-                "Privacy-preserving ML",
-                "Anomaly detection"
-            ]
+            technologies: ["PyTorch", "TensorFlow", "CUDA", "YOLOv8", "CNN", "Time-Series Analysis", "Data Science", "Geospatial Analytics"],
+            capabilities: ["Object detection & classification", "Deepfake detection", "Medical imaging", "Groundwater level forecasting"]
         },
         {
             id: "backend-distributed",
             title: "Backend & Distributed Systems",
-            description: "Scalable APIs, microservices, and cloud-native architectures",
+            description: "Go and Python services, workflow orchestration and cloud-native infrastructure",
             icon: "server",
-            technologies: [
-                "Node.js",
-                "FastAPI",
-                "Flask",
-                "gRPC",
-                "Docker",
-                "Kubernetes",
-                "PostgreSQL",
-                "MongoDB",
-                "Redis",
-                "AWS",
-                "GCP",
-                "CI/CD"
-            ],
-            capabilities: [
-                "RESTful & GraphQL APIs",
-                "Microservices architecture",
-                "Container orchestration",
-                "Database optimization",
-                "Cloud deployment"
-            ]
+            technologies: ["Go", "Python", "FastAPI", "Node.js", "Temporal", "gRPC", "GraphQL", "sqlc", "PostgreSQL", "Neo4j", "Redis", "MongoDB", "Docker", "Kubernetes", "AWS", "GCP", "GitHub Actions"],
+            capabilities: ["Microservices with Temporal", "Multi-tenant routing", "REST, GraphQL & gRPC APIs", "CI/CD"]
         },
         {
             id: "fullstack",
-            title: "Full-Stack Engineering",
-            description: "Modern web applications with React, blockchain integration",
+            title: "Full-Stack, Security & Web3",
+            description: "React front ends, zero-trust design and smart contracts",
             icon: "code",
-            technologies: [
-                "React",
-                "Next.js",
-                "TypeScript",
-                "JavaScript",
-                "Tailwind CSS",
-                "ShadCN UI",
-                "Solidity",
-                "Web3",
-                "Hardhat",
-                "Ethers.js"
-            ],
-            capabilities: [
-                "Responsive web applications",
-                "Smart contract development",
-                "Decentralized applications",
-                "Modern UI/UX design"
-            ]
+            technologies: ["TypeScript", "React", "Next.js", "Vite", "OAuth2", "JWT", "Zero-Trust Design", "Post-Quantum Cryptography", "Solidity", "Hardhat", "Web3"],
+            capabilities: ["Admin dashboards", "AI security", "Smart-contract escrow", "Decentralized applications"]
         }
     ],
 
@@ -144,8 +79,8 @@ export const portfolioData = {
             ],
             techStack: ["LangChain", "LangGraph", "OpenAI", "Neo4j", "FAISS", "FastAPI", "Python"],
             impact: [
+                "Document-QA accuracy close to 4x over a baseline RAG pipeline",
                 "Real-time contextual responses",
-                "Multi-criterial query handling",
                 "Knowledge graph reasoning"
             ],
             github: "https://github.com/bharat3645",
@@ -221,9 +156,9 @@ The system achieved 91% accuracy in detecting fraudulent transactions, comparabl
                 "IPFS for decentralized storage",
                 "Ethereum testnet deployment"
             ],
-            techStack: ["Next.js", "Solidity", "Hardhat", "Web3.js", "Ethers.js", "IPFS"],
+            techStack: ["Next.js", "Solidity", "Hardhat", "Docker", "Ethers.js", "IPFS"],
             impact: [
-                "Zero platform fees",
+                "3rd place, BITS Pilani Web 3.0 Hackathon 2025",
                 "Trustless escrow system",
                 "Transparent dispute resolution"
             ],
@@ -288,8 +223,8 @@ The one-pass workflow significantly reduces encryption time compared to traditio
             ],
             techStack: ["TensorFlow", "Keras", "CNN", "OpenCV", "Python"],
             impact: [
-                "CNN detector with MCDM decision fusion",
-                "Real-time processing",
+                "93.5% detection accuracy",
+                "Fed a Scopus-indexed IEEE paper",
                 "MCDM-enhanced reliability"
             ],
             research: "Summer Research Internship - PGDAV College, University of Delhi",
@@ -301,6 +236,67 @@ With the rise of realistic AI-generated media, distinguishing truth from fiction
 
 ## Multi-Criteria Decision Making (MCDM)
 We didn't rely on a single model. We used an ensemble approach where MCDM algorithms (like TOPSIS) weighed the outputs of different detectors (eye blinking, lip sync, artifact analysis) to make a final decision.
+            `
+        },
+        {
+            id: "brain-tumor-detection",
+            title: "Brain Tumor Detection",
+            tagline: "Containerised YOLOv8 MRI detector at 89% accuracy",
+            period: "2025",
+            problem: "Manual review of MRI scans is slow, and detectors that over-flag healthy tissue waste radiologist time.",
+            solution: "Trained a YOLOv8 detector on MRI scans and packaged it in a CUDA-enabled Docker container so it runs the same way on any GPU host.",
+            architecture: [
+                "YOLOv8 object detection on MRI slices",
+                "PyTorch training pipeline",
+                "CUDA-accelerated inference",
+                "Docker image for reproducible deployment"
+            ],
+            techStack: ["YOLOv8", "PyTorch", "CUDA", "Docker", "Python"],
+            impact: [
+                "89% detection accuracy",
+                "15% fewer false positives",
+                "Reproducible containerised inference"
+            ],
+            github: "https://github.com/bharat3645",
+            featured: true,
+            image: "https://images.unsplash.com/photo-1559757175-5700dde675bc?q=80&w=2000&auto=format&fit=crop",
+            longDescription: `
+## Overview
+A containerised brain-tumor detector for MRI scans built on YOLOv8 and PyTorch, reaching 89% accuracy with 15% fewer false positives.
+
+## Pipeline
+1. **Preprocessing:** MRI slices are normalised and resized for the detector.
+2. **Detection:** YOLOv8 localises tumor regions on each slice.
+3. **Serving:** The model ships in a CUDA-enabled Docker image, so the same build runs on a laptop GPU or a cloud instance.
+            `
+        },
+        {
+            id: "neuroocr",
+            title: "NeuroOCR",
+            tagline: "Handwriting recognition that runs entirely in the browser",
+            period: "2025",
+            problem: "Server-side OCR sends user handwriting to a backend and adds a network round trip to every stroke.",
+            solution: "Ran the recognition model client-side with TensorFlow.js inside a React and TypeScript app, so inference happens in real time on the user's device.",
+            architecture: [
+                "TensorFlow.js model loaded in the browser",
+                "React + TypeScript drawing canvas",
+                "Real-time client-side inference"
+            ],
+            techStack: ["TensorFlow.js", "React", "TypeScript"],
+            impact: [
+                "Real-time recognition with no server",
+                "Handwriting never leaves the device",
+                "Works offline once loaded"
+            ],
+            github: "https://github.com/bharat3645",
+            featured: true,
+            image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=2000&auto=format&fit=crop",
+            longDescription: `
+## Overview
+NeuroOCR is a browser-based handwriting recognition app. The model runs client-side with TensorFlow.js, so recognition is real time and private by default.
+
+## How it works
+The user draws on a canvas; strokes are rasterised and fed to a TensorFlow.js model already loaded in the page, and predictions update as the user writes.
             `
         },
         {
@@ -350,8 +346,8 @@ Access to physical books remains a challenge for the visually impaired. This com
             ],
             techStack: ["Python", "YOLO", "MQTT", "AWS IoT"],
             impact: [
-                "Reduced wait times by 30%",
-                "Lowered emissions",
+                "Signal timing driven by live vehicle counts",
+                "Edge processing keeps raw video local",
                 "Real-time analytics"
             ],
             github: "https://github.com/bharat3645",
@@ -480,221 +476,128 @@ When no OpenAI or Anthropic key is configured, prompt parsing falls back to a de
         }
     ],
 
+    // Counts and venues exactly as on the resume.
     publications: [
-        {
-            title: "Ecosystem - A Smart Solution",
-            type: "Book Chapter",
-            year: 2025,
-            publisher: "SCOPUS Indexed",
-            abstract: "A comprehensive approach to building smart, sustainable ecosystems using AI and IoT technologies.",
-            contribution: "Lead author, designed system architecture and conducted experimental validation"
-        },
-        {
-            title: "Advanced Deepfake Detection Using Multi-Criteria Decision Making",
-            type: "Research Paper",
-            year: 2024,
-            publisher: "SCOPUS Indexed",
-            abstract: "Novel CNN-based deepfake detection system enhanced with MCDM for improved accuracy and reliability.",
-            contribution: "Primary researcher, developed CNN architecture and MCDM integration"
-        },
-        {
-            title: "Privacy-Preserving Anomaly Detection in Federated Learning",
-            type: "Research Paper",
-            year: 2025,
-            publisher: "SCOPUS Indexed",
-            abstract: "Federated learning approach for anomaly detection maintaining data privacy across distributed systems.",
-            contribution: "Co-author, implemented federated learning framework and privacy mechanisms"
-        },
-        {
-            title: "AI-Driven Image Encryption: A GAN-LSTM Approach",
-            type: "Research Paper",
-            year: 2025,
-            publisher: "SCOPUS Indexed",
-            abstract: "Novel image encryption methodology combining GANs and LSTMs for enhanced security.",
-            contribution: "Lead researcher, designed GAN-LSTM architecture"
-        },
-        {
-            title: "Computer Vision for Accessibility: Book Detection System",
-            type: "Research Paper",
-            year: 2024,
-            publisher: "SCOPUS Indexed",
-            abstract: "Real-time OCR-to-speech system for assisting visually impaired individuals in reading physical books.",
-            contribution: "Primary developer, designed computer vision pipeline"
-        }
+        { type: "Journal Paper", venue: "Springer Nature (Q1)", year: 2026 },
+        { type: "Conference Paper", venue: "IEEE ICISCT 2024, Kookmin University (Scopus-indexed)", year: 2024 },
+        { type: "Conference Paper", venue: "IEEE ICISCT 2024, Kookmin University (Scopus-indexed)", year: 2024 },
+        { type: "Conference Paper", venue: "IEEE ICPCT 2025, Amity University (Scopus-indexed)", year: 2025 },
+        { type: "Book Chapter", venue: "Industry 4.0: Federated Learning", year: 2025 },
+        { type: "Book Chapter", venue: "AI Forecasting for Renewable Energy", year: 2025 },
     ],
 
-    achievements: [
-        {
-            category: "Hackathons",
-            items: [
-                {
-                    title: "Winner - Smart India Hackathon",
-                    year: 2024,
-                    description: "National-level hackathon win for innovative AI solution"
-                },
-                {
-                    title: "Winner - University Hackathon",
-                    year: 2024,
-                    description: "First place in university-wide coding competition"
-                },
-                {
-                    title: "Winner - Regional Tech Fest",
-                    year: 2023,
-                    description: "Top project in regional technology festival"
-                },
-                {
-                    title: "Runner-up - National Coding Competition",
-                    year: 2024,
-                    description: "Second place in national-level coding challenge"
-                },
-                {
-                    title: "Winner - AI/ML Hackathon",
-                    year: 2023,
-                    description: "Best AI/ML project award"
-                }
-            ],
-            count: 5
-        },
-        {
-            category: "Publications",
-            items: [
-                "5 SCOPUS-indexed publications",
-                "Book chapter publication",
-                "Multiple conference papers"
-            ],
-            count: 5
-        },
-        {
-            category: "Leadership",
-            items: [
-                "CSI Student Chapter Chair",
-                "Hackathon Organizer (SITNovate 24h)",
-                "Founder Vice Chair - CSI",
-                "IEEE Student Chapter Core Member"
-            ],
-            count: 4
-        },
-        {
-            category: "Research",
-            items: [
-                "Summer Research Intern - PGDAV College, Delhi University",
-                "Multiple research projects in AI/ML",
-                "Published researcher"
-            ],
-            count: 1
-        }
+    patent: {
+        title: "Comprehensive Groundwater Level Analysis and Prediction System Using Integrated Machine Learning and Time Series Analysis",
+        number: "202621033605",
+        office: "Indian Patent Office",
+        role: "Co-inventor",
+        filed: "2026-03-18",
+        published: "2026-05-15",
+    },
+
+    awards: [
+        { title: "Winner, GDSC Hackathon", year: 2023 },
+        { title: "3rd place, BITS Pilani Web 3.0 Hackathon (GigX)", year: 2025 },
+        { title: "3rd place, IEEE Research Competition", year: 2023 },
+        { title: "Top 5, Hackronyx", year: 2025 },
+        { title: "Top 5, CyberHack", year: 2025 },
     ],
 
     leadership: [
-        {
-            title: "Chair",
-            organization: "Computer Society of India (CSI) Student Chapter",
-            period: "Dec 2024 - May 2025",
-            type: "leadership",
-            description: "Leading student chapter initiatives, organizing technical events, and managing core team",
-            achievements: [
-                "Organized multiple technical workshops",
-                "Led team of 15+ core members",
-                "Increased chapter engagement by 60%"
-            ]
-        },
-        {
-            title: "Organizer",
-            organization: "SITNovate 24 Hours Hackathon",
-            period: "Feb 19-20, 2025",
-            type: "event",
-            description: "Organized and managed 24-hour hackathon with 100+ participants",
-            achievements: [
-                "Coordinated logistics for 100+ participants",
-                "Managed judging panel and mentors",
-                "Secured sponsorships and prizes"
-            ]
-        },
-        {
-            title: "Founder Vice Chair",
-            organization: "Computer Society of India (CSI) Student Chapter",
-            period: "July 2024 - Nov 2024",
-            type: "leadership",
-            description: "Co-founded CSI student chapter and established core structure",
-            achievements: [
-                "Established chapter from ground up",
-                "Recruited initial core team",
-                "Organized inaugural events"
-            ]
-        },
-        {
-            title: "Core Member",
-            organization: "IEEE Student Chapter",
-            period: "Dec 2023 - Jun 2024",
-            type: "membership",
-            description: "Active contributor to IEEE student chapter technical initiatives",
-            achievements: [
-                "Conducted AI/ML workshops",
-                "Mentored junior students",
-                "Contributed to technical projects"
-            ]
-        }
+        { title: "Chairperson", organization: "CSI Student Chapter, SIT Nagpur", period: "Dec 2024 - Jul 2025" },
+        { title: "Vice Chair", organization: "CSI Student Chapter, SIT Nagpur", period: "Jul 2024 - Nov 2024" },
+        { title: "Core Member", organization: "IEEE Student Chapter", period: "Jun 2023 - May 2024" },
     ],
 
     experience: [
         {
-            title: "Website Development & Product Engineering",
-            organization: "Freelancing",
-            period: "Aug 2024 - Present",
-            type: "work",
-            description: "Building full-stack applications for startups and small businesses",
-            technologies: ["React", "Next.js", "Node.js", "FastAPI", "PostgreSQL", "AWS"],
-            achievements: [
-                "Delivered 5+ production applications",
-                "Built scalable backend systems",
-                "Implemented modern UI/UX designs"
-            ]
+            title: "AI Engineer",
+            organization: "Nextent Labs",
+            location: "India",
+            period: "Aug 2026 - Present",
+            start: "2026-08",
+            current: true,
+            bullets: [
+                "Building GroundWatch, a groundwater field-data platform for a government customer, integrated with HydroGeoSenZ.",
+                "Designed the RTDAS piezometer reporting workflow (stratified means by state, district, taluk, block or basin) and EAPOIS, a 5-layer edge-AI architecture for validating piezometric readings.",
+            ],
+        },
+        {
+            title: "Co-Founder",
+            organization: "Astraon Labs Pvt. Ltd.",
+            url: "https://astraonlabs.com",
+            location: "India",
+            period: "2026 - Present",
+            start: "2026",
+            current: true,
+            bullets: [
+                "Co-founded a registered healthcare software company with products for clinics, hospitals and colleges.",
+                "Mednova: doctor-facing medical AI, in development. InCube: ICU vital monitoring (Node, TypeScript). Astraon Atlas: 3D anatomy for colleges. Vetflow: veterinary clinic software.",
+            ],
+        },
+        {
+            title: "AI/ML Developer",
+            organization: "RnR Consulting Pvt. Ltd.",
+            location: "Delhi, India",
+            period: "Dec 2025 - Jul 2026",
+            start: "2025-12",
+            end: "2026-07",
+            bullets: [
+                "Cut AI inference cost 58% on large tasks and 65% on small tasks with a 5-module model-routing harness.",
+                "Contributed to a 29-microservice Go backend orchestrated with Temporal, integrating 14+ database, SaaS and cloud connectors including PostgreSQL, AWS S3 and Salesforce.",
+                "Wrote the discovery-service Go proxy layer with sqlc-compiled queries, multi-tenant routing, SHA256 API-key validation and background polling.",
+                "Built Verhoeff and Luhn-mod-36 validators for a zero-trust endpoint agent in Go (Windows and macOS), holding false positives under 1% across 13+ national and financial identifiers.",
+                "Shipped a 22-route React and Vite admin dashboard serving 100+ concurrent users.",
+            ],
         },
         {
             title: "Summer Research Intern",
-            organization: "PGDAV College - University of Delhi",
-            period: "May 2024 - July 2024",
-            type: "internship",
-            description: "Research on CNN-based deepfake detection systems",
-            technologies: ["TensorFlow", "Keras", "CNN", "OpenCV", "Python"],
-            achievements: [
-                "Developed a CNN-based deepfake detection system",
-                "Published research paper",
-                "Implemented MCDM enhancement"
-            ]
-        }
+            organization: "PGDAV College, University of Delhi",
+            location: "Delhi, India",
+            period: "May 2024 - Jul 2024",
+            start: "2024-05",
+            end: "2024-07",
+            bullets: [
+                "Built a CNN deepfake-detection pipeline at 93.5% accuracy; the work fed a Scopus-indexed IEEE paper.",
+            ],
+        },
     ],
 
-    education: {
-        degree: "B.Tech in Computer Science and Engineering, Data Science minor",
-        institution: "Symbiosis Institute of Technology, Nagpur",
-        university: "Symbiosis International (Deemed University)",
-        location: "Nagpur, India",
-        period: "2022 - 2026",
-        cgpa: "7.78/10",
-        highlights: [
-            "Specialization in Data Science",
-            "Focus on AI/ML and Distributed Systems",
-            "Active in research and development",
-            "Multiple publications and hackathon wins"
-        ]
-    },
+    education: [
+        {
+            degree: "B.Tech. (Hons.) in Computer Science Engineering, Data Science",
+            institution: "Symbiosis Institute of Technology, Nagpur",
+            university: "Symbiosis International (Deemed University)",
+            url: "https://www.sitnagpur.siu.edu.in/",
+            period: "2022 - 2026",
+            note: "Conferred 3 June 2026",
+            grade: "CGPA 7.78/10",
+        },
+        {
+            degree: "Higher Secondary (PCM with Computer Science)",
+            institution: "Kendriya Vidyalaya, Unnao",
+            period: "2022",
+            grade: "87.44%",
+        },
+    ],
 
     certifications: [
-        "Cloud Foundations",
-        "Cyber Security Foundations"
+        "Google Cloud Data Engineer",
+        "AWS Cloud and Cybersecurity Foundations",
+        "ServiceNow Certified System Administrator (CSA)",
+        "ServiceNow Certified Application Developer (CAD)",
+        "NVIDIA CUDA C",
+        "HackerRank SQL (Advanced)",
     ],
+
+    languages: ["English (professional working proficiency)", "Hindi (native)"],
 
     contact: {
         message: "Let's build something ambitious.",
         email: "bharat3645@gmail.com",
         github: "https://github.com/bharat3645",
         linkedin: "https://www.linkedin.com/in/bharat-singh-parihar/",
-        resumePDF: "/BSP-AI_ML_Resume.pdf",
-        resumes: [
-            { label: "AI / ML",    href: "/BSP-AI_ML_Resume.pdf" },
-            { label: "Full-Stack", href: "/BSP-FullStack_Resume.pdf" },
-        ]
+        resumePDF: "/Bharat_Singh_Parihar_Resume.pdf",
     }
 };
 

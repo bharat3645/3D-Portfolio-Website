@@ -40,9 +40,9 @@ function Credibility() {
                         <SectionLabel>Education</SectionLabel>
                         <div className="pl-4 space-y-8">{/* Removed border for seamless look */}
                             <div>
-                                <h4 className="font-display text-xl font-bold text-text-primary">B.Tech in CSE — Data Science minor</h4>
+                                <h4 className="font-display text-xl font-bold text-text-primary">B.Tech (Hons.) in Computer Science Engineering, Data Science</h4>
                                 <p className="text-sm text-text-secondary mt-1">Symbiosis Institute of Technology, Nagpur</p>
-                                <p className="font-mono text-xs text-text-muted mt-2">Aug 2022 – Present</p>
+                                <p className="font-mono text-xs text-text-muted mt-2">2022 – 2026 · Conferred 3 June 2026 · CGPA 7.78/10</p>
                             </div>
                         </div>
                     </div>
@@ -51,13 +51,14 @@ function Credibility() {
                     <div>
                         <SectionLabel>Research & Publications</SectionLabel>
                         <div className="mb-6">
-                            <h4 className="text-lg text-text-primary font-display font-medium">5 SCOPUS Publications • 2 Book Chapters</h4>
-                            <p className="text-xs text-text-muted mt-2 uppercase tracking-wide">Topics: Computer Vision, AI Research, Security, Federated Systems</p>
+                            <h4 className="text-lg text-text-primary font-display font-medium">1 Q1 Journal • 3 IEEE Papers • 2 Book Chapters • 1 Patent</h4>
+                            <p className="text-xs text-text-muted mt-2 uppercase tracking-wide">Topics: Computer Vision, Federated Learning, Forecasting, Groundwater Analytics</p>
                         </div>
                         <ul className="space-y-3 pl-4">{/* Removed border for seamless look */}
-                            <ListItem text="Publication 1 — IEEE ICISCT 2024 (SCOPUS)" />
-                            <ListItem text="Publication 2 — IEEE ICISCT 2024 (SCOPUS)" />
-                            <ListItem text="Publication 3 — IEEE ICIPCT 2025 (SCOPUS)" />
+                            <ListItem text="Journal paper — Springer Nature (Q1), 2026" />
+                            <ListItem text="Conference papers — IEEE ICISCT 2024, Kookmin University (Scopus-indexed, 2 papers)" />
+                            <ListItem text="Conference paper — IEEE ICPCT 2025, Amity University (Scopus-indexed)" />
+                            <ListItem text="Patent — Indian application 202621033605, Groundwater Level Analysis and Prediction System Using Integrated ML and Time Series Analysis (co-inventor; filed Mar 2026, published May 2026)" />
                             <ListItem text="Book Chapter — Industry 4.0 Federated Learning (2025)" />
                             <ListItem text="Book Chapter — AI Forecasting for Renewable Energy (2025)" />
                         </ul>
@@ -68,8 +69,9 @@ function Credibility() {
                         <SectionLabel>Awards & Recognition</SectionLabel>
                         <ul className="space-y-3 pl-4 border-l border-white/10">
                             <ListItem text="Winner — GDSC Hackathon (2023)" />
-                            <ListItem text="3rd Place — IEEE Research Hackathon (2023)" />
-                            <ListItem text="4th Place — CyberHack Maha (2023)" />
+                            <ListItem text="3rd Place — BITS Pilani Web 3.0 Hackathon, with GigX (2025)" />
+                            <ListItem text="3rd Place — IEEE Research Competition (2023)" />
+                            <ListItem text="Top 5 — Hackronyx and CyberHack (2025)" />
                         </ul>
                     </div>
                 </div>
@@ -141,6 +143,7 @@ function Credibility() {
                         </CertGroup>
 
                         <CertGroup title="Cloud, Data & Infrastructure">
+                            <ListItem text="AWS — Cloud and Cybersecurity Foundations" />
                             <ListItem text="Google Cloud Computing Foundations (Jul 2024)" />
                             <ListItem text="Google — Manage Kubernetes in Google Cloud (Jul 2024)" />
                             <ListItem text="Google — Cloud Data Engineer Path (Nov 2023)" />

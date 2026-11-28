@@ -8,24 +8,24 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 const domains = [
     {
-        title: "GenAI & Intelligent Systems",
-        activity: ["Development of RAG, GraphRAG pipelines", "Agentic AI workflows", "Knowledge graph integration"],
-        tech: ["LangChain", "LangGraph", "VectorDB", "OpenAI / Gemini APIs", "Neo4j"]
+        title: "AI Agents & LLM Systems",
+        activity: ["Agents with tool use and MCP", "Model routing to cut inference cost", "RAG, GraphRAG and LLM evaluation"],
+        tech: ["MCP", "LangChain", "LangGraph", "FAISS", "Neo4j", "Claude Code"]
     },
     {
-        title: "Machine Learning & Deep Learning",
-        activity: ["Computer vision models", "Anomaly & security detection", "Federated learning systems"],
-        tech: ["PyTorch", "TensorFlow", "Keras", "YOLOv8", "CNNs", "NLP"]
+        title: "Machine Learning & Computer Vision",
+        activity: ["Computer vision models", "Time-series forecasting", "Geospatial analytics"],
+        tech: ["PyTorch", "TensorFlow", "CUDA", "YOLOv8", "CNNs"]
     },
     {
         title: "Backend & Distributed Systems",
-        activity: ["Scalable APIs", "Microservices", "Real-time communication"],
-        tech: ["Node.js", "FastAPI", "Go", "Docker", "Kubernetes", "gRPC"]
+        activity: ["Go microservices on Temporal", "Multi-tenant APIs", "Data connectors"],
+        tech: ["Go", "Python", "FastAPI", "Temporal", "sqlc", "gRPC", "PostgreSQL", "Kubernetes"]
     },
     {
-        title: "Full-Stack Engineering",
-        activity: ["Frontend & backend integration", "Design + engineering workflows"],
-        tech: ["React", "Next.js", "Tailwind", "TypeScript", "Web3 / Ethereum", "Solidity"]
+        title: "Full-Stack, Security & Web3",
+        activity: ["React and Vite dashboards", "Zero-trust and AI security", "Smart-contract escrow"],
+        tech: ["React", "Next.js", "TypeScript", "OAuth2 / JWT", "Solidity", "Hardhat"]
     }
 ];
 

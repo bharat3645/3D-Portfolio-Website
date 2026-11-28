@@ -6,7 +6,7 @@ A cinematic, interactive 3D portfolio website built with Next.js, React, and Thr
 
 ## 🌌 Live Demo
 
-> [bharat3645.vercel.app](https://bharat3645.vercel.app/)
+> [bharat.astraonlabs.com](https://bharat.astraonlabs.com/)
 
 ---
 
@@ -17,7 +17,8 @@ A cinematic, interactive 3D portfolio website built with Next.js, React, and Thr
 - **Dynamic Project Flashcards:** Interactive, physics-based project cards with detailed metadata and GitHub integrations.
 - **Cinematic Motion:** Powered by Framer Motion for smooth, direction-aware entry animations and micro-interactions.
 - **Responsive & Accessible:** Fully responsive layout with semantic HTML and accessibility best practices.
-- **Downloadable Resumes:** dedicated dropdown for accessing specific resume versions (Web, Data Science, etc.).
+- **Downloadable Resume:** the current résumé PDF, linked from the contact section.
+- **SEO & AI-engine visibility:** JSON-LD entity graph (Person, Organization, ProfilePage, FAQ), generated `llms.txt` / `llms-full.txt`, explicit AI-crawler rules in `robots.txt`, a generated Open Graph image, and IndexNow pings on production deploys.
 
 ---
 

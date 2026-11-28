@@ -4,10 +4,10 @@ import { motion, useInView } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
 
 const stats = [
-    { value: 5,   suffix: '',  label: 'SCOPUS Publications' },
-    { value: 20,  suffix: '+', label: 'Production Projects'  },
-    { value: 5,   suffix: '',  label: 'Hackathon Wins'       },
-    { value: 3,   suffix: '+', label: 'Years Building'       },
+    { value: 65,  suffix: '%', label: 'AI Inference Cost Cut' },
+    { value: 29,  suffix: '',  label: 'Microservices (Go + Temporal)' },
+    { value: 4,   suffix: '',  label: 'Peer-Reviewed Papers' },
+    { value: 1,   suffix: '',  label: 'Indian Patent Application' },
 ];
 
 const EASE = [0.16, 1, 0.3, 1] as const;

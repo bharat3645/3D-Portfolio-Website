@@ -9,7 +9,7 @@
  */
 
 const KEY = '055f17684b75cd34ffbd747c29dec8b2';
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://bharat3645.vercel.app').replace(/\/$/, '');
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://bharat.astraonlabs.com').replace(/\/$/, '');
 
 // Only ping from a real Vercel PRODUCTION deploy. Local/preview builds no-op,
 // so `npm run build` on your machine never touches the network.
@@ -19,13 +19,13 @@ if (process.env.VERCEL_ENV !== 'production') {
 }
 
 const host = new URL(SITE).host;
-const urlList = [
-    `${SITE}/`,
-    `${SITE}/blog`,
-    `${SITE}/work/genai-assistant`,
-    `${SITE}/work/federated-learning`,
-    `${SITE}/work/gigx`,
-];
+// Submit every URL in the live sitemap; fall back to the core pages.
+let urlList = [`${SITE}/`, `${SITE}/blog`, `${SITE}/llms.txt`];
+try {
+    const xml = await (await fetch(`${SITE}/sitemap.xml`)).text();
+    const found = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).filter((u) => u.startsWith(SITE));
+    if (found.length) urlList = [...new Set([...found, `${SITE}/llms.txt`])];
+} catch { /* use fallback list */ }
 
 const body = {
     host,

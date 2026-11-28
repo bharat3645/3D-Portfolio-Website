@@ -1,59 +1,48 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { SectionWrapper } from '@/components/hoc';
+import { portfolioData } from '@/data/portfolioData';
+
+const [nextent, astraon] = portfolioData.experience;
 
 function CurrentRole() {
     return (
-        <div className="w-full py-12">{/* Removed bg-white/[0.01] for seamless experience */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div className="w-full py-12">
+            <p className="font-mono text-xs text-white/50 tracking-widest uppercase mb-8">Now</p>
 
-                {/* Role & Org */}
-                <div>
-                    <h3 className="font-display text-xl md:text-2xl font-bold text-text-primary tracking-tight">
-                        AI Engineer
-                    </h3>
-                    <div className="flex items-center gap-3 mt-2">
-                        <span className="text-accent-primary font-mono text-sm tracking-wide">
-                            Nextent Labs
-                        </span>
-                        <span className="w-1.5 h-1.5 rounded-full bg-white/20" />
-                        <span className="text-text-secondary font-mono text-xs">
-                            Aug 2026 – Present
-                        </span>
-                    </div>
-                </div>
-
-                {/* Location */}
-                <div className="hidden md:block text-right">
-                    <p className="font-mono text-xs text-text-muted uppercase tracking-widest">
-                        India
-                    </p>
-                </div>
-
-            </div>
-
-            {/* Responsibilities */}
-            <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
-                <div className="space-y-4">
-                    <Bullet text="Building AI and geospatial systems for groundwater and environmental intelligence." />
-                    <Bullet text="Telemetry validation for field sensor data before it reaches any model or report." />
-                    <Bullet text="Time-series forecasting of groundwater levels." />
-                </div>
-                <div className="space-y-4">
-                    <Bullet text="Spatial analysis feeding HydroGeoSenZ, the company platform for government water departments and research institutions." />
-                    <Bullet text="Previously: Web Development Associate at R&R Consulting, New Delhi (Dec 2025 – Jul 2026), on the ARC-Hawk data discovery product." />
-                    <Bullet text="Also co-founder and CTO of a clinical-AI startup, currently in stealth." />
-                </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+                <RoleBlock role={nextent} />
+                <RoleBlock role={astraon} />
             </div>
 
             {/* Tags */}
-            <div className="mt-8 pt-6 flex flex-wrap gap-3">
-                {['Geospatial AI', 'Time-Series Forecasting', 'Telemetry Validation', 'Backend Engineering', 'Go · Python'].map((tag) => (
+            <div className="mt-10 pt-6 flex flex-wrap gap-3">
+                {['AI Agents & MCP', 'Edge AI', 'Time-Series Forecasting', 'Geospatial Analytics', 'Go · Python · TypeScript', 'Healthcare Software'].map((tag) => (
                     <span key={tag} className="px-3 py-1 bg-white/5 rounded-full text-xs text-text-secondary font-mono">
                         {tag}
                     </span>
                 ))}
+            </div>
+        </div>
+    );
+}
+
+function RoleBlock({ role }: { role: (typeof portfolioData.experience)[number] }) {
+    const org = 'url' in role && role.url
+        ? <a href={role.url} target="_blank" rel="noopener" className="hover:underline">{role.organization}</a>
+        : role.organization;
+    return (
+        <div>
+            <h3 className="font-display text-xl md:text-2xl font-bold text-text-primary tracking-tight">
+                {role.title}
+            </h3>
+            <div className="flex items-center gap-3 mt-2 flex-wrap">
+                <span className="text-accent-primary font-mono text-sm tracking-wide">{org}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-white/20" />
+                <span className="text-text-secondary font-mono text-xs">{role.period.replace(' - ', ' – ')}</span>
+            </div>
+            <div className="mt-6 space-y-4">
+                {role.bullets.map((b) => <Bullet key={b} text={b} />)}
             </div>
         </div>
     );

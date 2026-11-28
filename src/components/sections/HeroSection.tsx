@@ -57,8 +57,8 @@ export function HeroSection() {
             {/* SEO / AEO: the real document <h1> — name-led so name searches rank here.
                 Visually hidden; the 404GHOST wordmark below is the visual focal point. */}
             <h1 className="sr-only">
-                Bharat Singh Parihar — AI Systems Engineer specializing in GenAI,
-                distributed systems, and full-stack development. Known online as 404ghost.
+                Bharat Singh Parihar — AI Engineer building LLM and agent systems, Go and
+                Python backends, and React front ends. Co-founder of Astraon Labs. Known online as 404ghost.
             </h1>
 
             {/* ─── TOP CRIMSON RULE — 1px full-width accent ─── */}
@@ -129,7 +129,7 @@ export function HeroSection() {
                 </div>
                 <div className="hidden sm:flex flex-col gap-[1px]">
                     <span className="font-mono text-[8px] tracking-[0.35em] uppercase text-white/50">Bharat Singh Parihar</span>
-                    <span className="font-mono text-[7px] tracking-[0.28em] uppercase text-white/20">AI Systems Engineer</span>
+                    <span className="font-mono text-[7px] tracking-[0.28em] uppercase text-white/20">AI Engineer</span>
                 </div>
             </motion.div>
 
@@ -176,11 +176,11 @@ export function HeroSection() {
                         className="mt-7 md:mt-9 flex items-center gap-4 md:gap-6 flex-wrap"
                     >
                         <span className="font-mono text-[10px] sm:text-xs tracking-[0.3em] uppercase text-white/75 whitespace-nowrap">
-                            AI Systems Engineer
+                            AI Engineer
                         </span>
                         <span className="hidden sm:block h-px w-10 md:w-16 bg-gradient-to-r from-[#E61E32]/60 to-transparent flex-shrink-0" />
                         <span className="font-mono text-[10px] sm:text-xs tracking-[0.3em] uppercase text-white/35">
-                            GenAI · Distributed Systems · Full-Stack
+                            LLM Agents · Go &amp; Python Backends · AI Security
                         </span>
                     </motion.div>
                 </div>
@@ -195,8 +195,8 @@ export function HeroSection() {
                     {/* Left — tagline */}
                     <div className="max-w-[26rem]">
                         <p className="text-[0.95rem] font-light leading-[1.75]" style={{ color: 'rgba(255,255,255,0.5)' }}>
-                            Architecting intelligent systems that endure in production —
-                            <span className="text-white/80"> from GenAI pipelines to distributed backends.</span>
+                            Building AI systems that hold up in production —
+                            <span className="text-white/80"> from agent harnesses and model routing to Go microservices.</span>
                         </p>
                     </div>
 

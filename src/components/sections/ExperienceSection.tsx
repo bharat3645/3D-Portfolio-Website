@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { SectionWrapper } from '@/components/hoc';
 import { fadeIn } from '@/core/animation';
+import { portfolioData } from '@/data/portfolioData';
 
 function Experience() {
     return (
@@ -18,46 +19,40 @@ function Experience() {
 
             <div className="space-y-16 ml-3 md:ml-0 pl-8 md:pl-0">
 
-                {/* Entry 1: Perplexity AI */}
+                {/* Resume roles (source of truth: portfolioData.experience) */}
+                {portfolioData.experience.slice(2).map((job, i) => (
+                    <ExperienceItem
+                        key={job.organization}
+                        role={job.title}
+                        org={job.organization}
+                        date={job.period.replace(' - ', ' – ')}
+                        type={job.location}
+                        bullets={job.bullets}
+                        index={i}
+                    />
+                ))}
+
+                {/* Earlier, shorter roles not on the one-page resume */}
                 <ExperienceItem
                     role="Student Representative"
                     org="Perplexity AI"
                     date="Oct 2025 – Nov 2025"
                     type="Remote"
                     bullets={[
-                        "Worked as a Student Partner focused on promoting AI-powered research tools.",
-                        "Supported student engagement initiatives and awareness of advanced AI research workflows."
+                        "Student Partner promoting AI-powered research tools and running campus engagement.",
                     ]}
-                    index={0}
+                    index={2}
                 />
-
-                {/* Entry 2: PGDAV */}
-                <ExperienceItem
-                    role="Summer Research Intern"
-                    org="PGDAV College (University of Delhi)"
-                    date="May 2024 – Aug 2024"
-                    type="On-site"
-                    bullets={[
-                        "Conducted academic research in deep learning and computer vision.",
-                        "Worked with CNN-based models and applied multi-criteria decision analysis for improved model evaluation.",
-                        "Gained experience in research methodology, experimentation, and academic writing."
-                    ]}
-                    index={1}
-                />
-
-                {/* Entry 3: Avabodh */}
                 <ExperienceItem
                     role="Student Intern"
                     org="Avabodh Foundation"
                     date="Jul 2024 – Oct 2024"
                     type="On-site"
                     bullets={[
-                        "Contributed to CSR initiatives through survey research and community data collection.",
-                        "Assisted in reporting and analysis for social impact programs."
+                        "Survey research, community data collection and reporting for CSR programs.",
                     ]}
-                    index={2}
+                    index={3}
                 />
-
             </div>
         </div>
     );

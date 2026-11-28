@@ -20,10 +20,9 @@ const CTA_BUTTONS = [
     { href: 'https://linkedin.com/in/bharat-singh-parihar',    label: 'LinkedIn',    cursorLabel: 'CONNECT', variant: 'secondary', external: true },
 ];
 
-// Two real resume tracks live in /public — matches the dual AI/ML + Full-Stack positioning.
+// Single master résumé in /public — keep in sync with src/data/portfolioData.ts.
 const RESUMES = [
-    { label: 'AI / ML',     sub: 'GenAI · Research · MLOps',        href: '/BSP-AI_ML_Resume.pdf'     },
-    { label: 'Full-Stack',  sub: 'Web · Distributed · Product',     href: '/BSP-FullStack_Resume.pdf' },
+    { label: 'Résumé (PDF)', sub: 'AI · Backend · Full-Stack · 2026', href: '/Bharat_Singh_Parihar_Resume.pdf' },
 ];
 
 const BTN_CLASS = (variant: string) => `

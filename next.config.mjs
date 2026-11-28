@@ -43,6 +43,39 @@ const nextConfig = {
     compress: true,
     poweredByHeader: false,
 
+    async redirects() {
+        return [
+            // Old Vercel host -> canonical domain, so link equity consolidates on one origin.
+            {
+                source: '/:path*',
+                has: [{ type: 'host', value: 'bharat3645.vercel.app' }],
+                destination: 'https://bharat.astraonlabs.com/:path*',
+                permanent: true,
+            },
+            // Résumé links shared before the Nov 2026 update.
+            { source: '/BSP-AI_ML_Resume.pdf', destination: '/Bharat_Singh_Parihar_Resume.pdf', permanent: true },
+            { source: '/BSP-FullStack_Resume.pdf', destination: '/Bharat_Singh_Parihar_Resume.pdf', permanent: true },
+        ];
+    },
+
+    async headers() {
+        return [
+            {
+                source: '/:path*',
+                headers: [
+                    { key: 'X-Content-Type-Options', value: 'nosniff' },
+                    { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+                    { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+                    { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+                ],
+            },
+            {
+                source: '/sw.js',
+                headers: [{ key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' }],
+            },
+        ];
+    },
+
     // Experimental features for better performance
     experimental: {
         optimizeCss: false,

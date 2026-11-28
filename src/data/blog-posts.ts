@@ -96,7 +96,7 @@ We're early. The tooling is rough. But the direction is clear.
 
 ---
 
-*This post draws from my SCOPUS-indexed research paper: "Privacy-Preserving Anomaly Detection in Federated Learning" (2025) and practical experience building the system during my final year at SIT Nagpur.*
+*This post draws from my published research on privacy-preserving anomaly detection with federated learning and from building the system during my final year at SIT Nagpur.*
     `
   },
   {
@@ -403,7 +403,7 @@ For production use, the accuracy gain justifies the latency cost. For simple doc
 
 ---
 
-*This architecture powers the GenAI Realtime Assistant project. The SCOPUS-indexed paper covers the theoretical foundations; this post covers the implementation decisions.*
+*This architecture powers the GenAI Realtime Assistant project, where GraphRAG retrieval improved document-QA accuracy close to 4x over a baseline RAG pipeline. This post covers the implementation decisions.*
     `
   },
   {

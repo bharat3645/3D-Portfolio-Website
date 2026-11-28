@@ -1,7 +1,7 @@
 {
-    "name": "404ghost Portfolio",
-    "short_name": "404ghost",
-    "description": "AI Systems Engineer specializing in GenAI, Distributed Systems, and Full-Stack Development",
+    "name": "Bharat Singh Parihar — AI Engineer",
+    "short_name": "Bharat Parihar",
+    "description": "AI Engineer at Nextent Labs and co-founder of Astraon Labs: LLM agents, Go and Python backends, AI security.",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#000000",
@@ -17,5 +17,7 @@
             "sizes": "512x512",
             "type": "image/jpeg"
         }
-    ]
+    ],
+    "id": "/",
+    "scope": "/"
 }
