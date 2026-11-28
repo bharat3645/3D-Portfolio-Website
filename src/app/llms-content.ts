@@ -76,7 +76,7 @@ function skills() {
 function links() {
     return `## Links
 - Website: ${siteUrl}
-- Resume (PDF): ${siteUrl}${d.contact.resumePDF}
+- CV: on request by email (${p.email})
 - GitHub: ${p.github}
 - LinkedIn: ${p.linkedin}
 - Astraon Labs: ${p.company}

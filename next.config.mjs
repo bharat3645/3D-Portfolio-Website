@@ -52,9 +52,10 @@ const nextConfig = {
                 destination: 'https://bharat.astraonlabs.com/:path*',
                 permanent: true,
             },
-            // Résumé links shared before the Nov 2026 update.
-            { source: '/BSP-AI_ML_Resume.pdf', destination: '/Bharat_Singh_Parihar_Resume.pdf', permanent: true },
-            { source: '/BSP-FullStack_Resume.pdf', destination: '/Bharat_Singh_Parihar_Resume.pdf', permanent: true },
+            // Résumé PDFs are offline for now (CV on request). Temporary, so they can return.
+            { source: '/Bharat_Singh_Parihar_Resume.pdf', destination: '/#work-with-me', permanent: false },
+            { source: '/BSP-AI_ML_Resume.pdf', destination: '/#work-with-me', permanent: false },
+            { source: '/BSP-FullStack_Resume.pdf', destination: '/#work-with-me', permanent: false },
         ];
     },
 

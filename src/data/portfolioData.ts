@@ -665,7 +665,8 @@ When no OpenAI or Anthropic key is configured, prompt parsing falls back to a de
         email: "bharat3645@gmail.com",
         github: "https://github.com/bharat3645",
         linkedin: "https://www.linkedin.com/in/bharat-singh-parihar/",
-        resumePDF: "/Bharat_Singh_Parihar_Resume.pdf",
+        // The résumé PDF is offline until an NDA-safe version exists; CVs go out by email.
+        cvRequest: "mailto:bharat3645@gmail.com?subject=CV%20request",
     }
 };
 

@@ -14,7 +14,7 @@ const paths = [
         points: ['Peer-reviewed papers and a patent application', 'Nine open-source security tools with measured results', 'A year of production AI engineering'],
         links: [
             { label: 'Email me about a position', href: mail('PhD position, Fall 2027') },
-            { label: 'Download CV', href: contact.resumePDF, download: true },
+            { label: 'Request my CV', href: contact.cvRequest },
             { label: 'Google Scholar', href: personal.scholar, external: true },
         ],
     },
@@ -25,7 +25,7 @@ const paths = [
         points: ['Cut AI inference cost 58 to 65% with model routing', 'Under 1% false positives in a zero-trust agent', 'Worked on a 29-service Go backend on Temporal'],
         links: [
             { label: 'Email me about a role', href: mail('Role at your company') },
-            { label: 'Download résumé', href: contact.resumePDF, download: true },
+            { label: 'Request my résumé', href: contact.cvRequest },
             { label: 'LinkedIn', href: personal.linkedin, external: true },
         ],
     },
