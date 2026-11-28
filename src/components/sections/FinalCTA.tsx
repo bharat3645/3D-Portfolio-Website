@@ -132,7 +132,7 @@ export function FinalCTA() {
     return (
         <section
             ref={sectionRef}
-            className="min-h-[90vh] flex flex-col items-center justify-center relative overflow-hidden px-6 md:px-12"
+            className="min-h-[90svh] flex flex-col items-center justify-center relative overflow-hidden px-6 md:px-12"
             id="contact"
         >
             {/* Earth — mounted lazily on scroll proximity */}
@@ -159,7 +159,7 @@ export function FinalCTA() {
                 <div style={{ overflow: 'hidden' }} className="mb-12">
                     <TextReveal delay={0.4}>
                         <p className="text-base md:text-lg text-neutral-400 leading-relaxed max-w-2xl mx-auto">
-                            Open to meaningful conversations, research collaboration, and engineering challenges.
+                            Professors, hiring teams and clients: email is the fastest way to reach me.
                         </p>
                     </TextReveal>
                 </div>
@@ -208,7 +208,7 @@ export function FinalCTA() {
                         © 2026 404ghost · Bharat Singh Parihar
                     </span>
                     <span className="font-mono text-[10px] text-white/60 uppercase tracking-widest">
-                        Built with Next.js · StringTune · Three.js
+                        Built with Next.js, Three.js and Spline
                     </span>
                 </div>
             </div>

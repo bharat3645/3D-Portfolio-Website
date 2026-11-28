@@ -62,7 +62,7 @@ export default function RootLayout({
         />
         {/* Without JavaScript: no preloader, and reveal-on-scroll content shows at rest. */}
         <noscript>
-          <style>{'.preloader{display:none!important}[style*="opacity:0"]{opacity:1!important;transform:none!important}'}</style>
+          <style>{'.preloader{display:none!important}[style*="opacity:0"],.section-fade-in,.section-enter,.scroll-scale,.stagger-children>*{opacity:1!important;transform:none!important}'}</style>
         </noscript>
       </head>
       <body className="antialiased bg-bg-void text-text-primary selection:bg-accent-primary selection:text-bg-void">

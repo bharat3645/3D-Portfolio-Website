@@ -47,7 +47,7 @@
   /* Text Hierarchy */
   --text-primary: #FFFFFF;
   --text-secondary: #A3A3A3;
-  --text-muted: #525252;
+  --text-muted: #8f8f8f;
 
   /* Typography System — all self-hosted via next/font (layout.tsx).
      CSS --font-display (Playfair) is a distinct layer from Tailwind font-display
@@ -644,4 +644,23 @@ section+section {
 
 .animate-grain {
   animation: grain 8s steps(10) infinite;
+}
+/* ── Architecture diagrams: connectors draw in as the diagram scrolls into view.
+      Scroll-driven where supported; static everywhere else and under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .arch-diagram .arch-line {
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+      animation: arch-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+@keyframes arch-draw { to { stroke-dashoffset: 0; } }
+
+/* The custom cursor is for mice; on touch screens it only overflows the viewport. */
+@media (pointer: coarse) {
+  .cursor-ring-wrapper, .cursor-dot, .cursor-ring { display: none !important; }
 }

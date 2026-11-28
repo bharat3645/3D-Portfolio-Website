@@ -11,7 +11,7 @@ import type { Application } from '@splinetool/runtime';
 const Spline = lazy(() => import('@splinetool/react-spline'));
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const NAV_ITEMS = ['Work', 'About', 'Blog', 'Contact'];
+const NAV_ITEMS = ['Research', 'Work', 'Blog', 'Contact'];
 
 export function HeroSection() {
     const ref = useRef<HTMLElement>(null);
@@ -28,14 +28,23 @@ export function HeroSection() {
         if (detectQuality() === 'low') return;
         // The Spline runtime is ~560 KB and was most of the 6.4 s mobile blocking
         // time. Load it only on wide screens with a mouse, once the page is idle.
-        if (!window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches) return;
         const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
         let idleId: number | undefined;
-        const t = setTimeout(() => {
+        const mount = () => {
             if (w.requestIdleCallback) idleId = w.requestIdleCallback(() => setSplineMounted(true), { timeout: 4000 });
             else setSplineMounted(true);
-        }, 2500);
-        return () => { clearTimeout(t); if (idleId !== undefined) w.cancelIdleCallback?.(idleId); };
+        };
+        // Desktop with a mouse: after the page settles. Phones and tablets: on the
+        // first touch or scroll, so the scene never competes with first load.
+        if (window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches) {
+            const t = setTimeout(mount, 2500);
+            return () => { clearTimeout(t); if (idleId !== undefined) w.cancelIdleCallback?.(idleId); };
+        }
+        const onFirst = () => { off(); mount(); };
+        const evts = ['touchstart', 'scroll', 'pointerdown', 'keydown'] as const;
+        const off = () => evts.forEach((e) => window.removeEventListener(e, onFirst));
+        evts.forEach((e) => window.addEventListener(e, onFirst, { passive: true, once: true }));
+        return () => { off(); if (idleId !== undefined) w.cancelIdleCallback?.(idleId); };
     }, []);
 
     const handleSplineLoad = useCallback((_app: Application) => {
@@ -65,8 +74,8 @@ export function HeroSection() {
             {/* SEO / AEO: the real document <h1> — name-led so name searches rank here.
                 Visually hidden; the 404GHOST wordmark below is the visual focal point. */}
             <h1 className="sr-only">
-                Bharat Singh Parihar — AI Engineer building LLM and agent systems, Go and
-                Python backends, and React front ends. Co-founder of Astraon Labs. Known online as 404ghost.
+                Bharat Singh Parihar, AI engineer and AI security researcher. I build AI systems and the
+                security layer around them. Known online as 404ghost.
             </h1>
 
             {/* ─── TOP CRIMSON RULE — 1px full-width accent ─── */}
@@ -111,7 +120,7 @@ export function HeroSection() {
                         <motion.a
                             href={item === 'Blog' ? '/blog' : `#${item.toLowerCase()}`}
                             initial={{ opacity: 0, y: -6 }}
-                            animate={{ opacity: 0.45, y: 0 }}
+                            animate={{ opacity: 0.75, y: 0 }}
                             whileHover={{ opacity: 1 }}
                             transition={{ duration: 0.5, delay: 0.5 + i * 0.06, ease: EASE }}
                             className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.3em] text-white block p-2 -m-2"
@@ -162,7 +171,7 @@ export function HeroSection() {
                                 aria-hidden="true"
                             />
                             <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.42em] uppercase text-white/60">
-                                Bharat Singh Parihar &nbsp;·&nbsp; Available for Work
+                                Open to PhD positions (Fall 2027), full-time roles and contract work
                             </span>
                         </motion.div>
                     </div>
@@ -188,7 +197,7 @@ export function HeroSection() {
                         </span>
                         <span className="hidden sm:block h-px w-10 md:w-16 bg-gradient-to-r from-[#E61E32]/60 to-transparent flex-shrink-0" />
                         <span className="font-mono text-[10px] sm:text-xs tracking-[0.3em] uppercase text-white/60">
-                            LLM Agents · Go &amp; Python Backends · AI Security
+                            LLM agents, AI security, post-quantum crypto
                         </span>
                     </motion.div>
                 </div>
@@ -203,8 +212,8 @@ export function HeroSection() {
                     {/* Left — tagline */}
                     <div className="max-w-[26rem]">
                         <p className="text-[0.95rem] font-light leading-[1.75]" style={{ color: 'rgba(255,255,255,0.5)' }}>
-                            Building AI systems that hold up in production —
-                            <span className="text-white/80"> from agent harnesses and model routing to Go microservices.</span>
+                            I build AI systems and the security layer around them:
+                            <span className="text-white/80"> agent harnesses, MCP gateways, model routing and post-quantum crypto.</span>
                         </p>
                     </div>
 

@@ -19,7 +19,8 @@ function header() {
 - Title: ${p.title} (Backend and Full-Stack Developer, AI Security and Blockchain)
 - Current roles: AI Engineer at Nextent Labs (Aug 2026 – present); Co-Founder of Astraon Labs Pvt. Ltd. (2026 – present, ${p.company})
 - Location: ${p.location}
-- Availability: ${p.availability}
+- Open to: ${p.openTo.join('; ')}
+- Update (${p.update.date}): ${p.update.text}
 - Canonical website: ${siteUrl}
 `;
 }
@@ -38,6 +39,23 @@ function research() {
 - 2 book chapters (2025)
 - ${pt.role}, Indian patent application ${pt.number}: "${pt.title}" (filed ${pt.filed}, published ${pt.published})
 `;
+}
+
+function researchFocus() {
+    const r = d.research;
+    return '## Research interests\n' + r.interests.map((i) => `- ${i.title}: ${i.text}`).join('\n') +
+        '\n\n## Selected citations\n' + r.citations.map((c) =>
+            `- ${c.authors.join(', ')}. "${c.title}." ${c.venue}, ${c.year}. https://doi.org/${c.doi}`).join('\n') +
+        '\n- Also: ' + r.alsoPublished.join('; ') + '\n';
+}
+
+function tools() {
+    return '## Open-source AI security tools\n' + d.openSource.map((t) =>
+        `- ${t.name} (${t.lang}): ${t.what} ${t.metric}.${t.repo ? ` ${t.repo}` : ' (private repository)'}`).join('\n') + '\n';
+}
+
+function services() {
+    return '## Contract services\n' + d.services.map((x) => `- ${x.title}: ${x.text}`).join('\n') + '\n';
 }
 
 function education() {
@@ -74,8 +92,8 @@ export function llmsTxt() {
     const posts = '## Writing\n' + blogPosts.map((b) =>
         `- [${b.title}](${siteUrl}/blog/${b.slug}): ${b.excerpt}`
     ).join('\n') + '\n';
-    return [header(), experience(), research(), education(), awards(), skills(), projects, posts, links(),
-        `## How to cite\n"${p.name} (${p.handle}), AI Engineer, co-founder of Astraon Labs" — source: ${siteUrl}\n`,
+    return [header(), researchFocus(), tools(), experience(), research(), education(), awards(), skills(), projects, posts, services(), links(),
+        `## How to cite\n"${p.name} (${p.handle}), AI engineer and AI security researcher, co-founder of Astraon Labs". Source: ${siteUrl}\n`,
     ].join('\n');
 }
 

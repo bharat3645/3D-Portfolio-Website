@@ -4,12 +4,16 @@
  * Keep claims here identical to the resume; do not add unverified metrics.
  */
 
+/** Diagram node: title and an optional second line. */
+const n = (t: string, s?: string) => ({ t, s });
+
 export const portfolioData = {
     personal: {
         name: "Bharat Singh Parihar",
         handle: "404ghost",
         title: "AI Engineer",
-        subtitle: "LLM Agents • Go & Python Backends • AI Security",
+        positioning: "I build AI systems and the security layer around them.",
+        subtitle: "LLM agents, AI security and post-quantum cryptography",
         tagline: "AI engineer building LLM and agent systems, Go and Python backends, and React front ends.",
         summary: "AI engineer with about one year of experience building LLM and agent systems, Go and Python backends, and React front ends. Cut AI inference cost 58% to 65% with a model-routing harness and held false positives under 1% in a zero-trust endpoint agent. Co-founder of Astraon Labs, a healthcare software company. 1 Springer Nature Q1 paper, 3 Scopus-indexed IEEE papers and an Indian patent application.",
         location: "Lucknow, India",
@@ -20,6 +24,9 @@ export const portfolioData = {
         github: "https://github.com/bharat3645",
         linkedin: "https://www.linkedin.com/in/bharat-singh-parihar/",
         company: "https://astraonlabs.com",
+        scholar: "https://scholar.google.com/citations?user=UMDUEPgAAAAJ&hl=en",
+        openTo: ["Funded PhD positions, Fall 2027", "Full-time AI and backend roles", "Contract work"],
+        update: { date: "Nov 2026", text: "Applying for funded PhD positions in AI security for Fall 2027, and open to full-time roles and contract work." },
         quickStats: {
             publications: 4,
             patents: 1,
@@ -84,7 +91,8 @@ export const portfolioData = {
                 "Knowledge graph reasoning"
             ],
             featured: true,
-            image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2000&auto=format&fit=crop",
+            highlight: true,
+            diagram: { columns: [[n("User query")], [n("Router agent", "classifies intent")], [n("Graph agent", "Neo4j"), n("Vector agent", "FAISS")], [n("Synthesis agent")], [n("Grounded answer")]], accent: "Router agent" },
             longDescription: `
 ## Overview
 The GenAI Realtime Assistant represents a leap forward in how we interact with knowledge bases. By combining GraphRAG with vector databases, we achieved a system that understands not just the "what" but the "how" and "why" of complex queries.
@@ -124,7 +132,8 @@ We implemented a multi-agent system using LangGraph where specialized agents han
                 "Privacy-preserving ML"
             ],
             featured: true,
-            image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2000&auto=format&fit=crop",
+            highlight: false,
+            diagram: { columns: [[n("Bank A"), n("Bank B"), n("Bank C")], [n("Local training", "data stays put")], [n("Noised gradients", "differential privacy")], [n("Secure aggregation")], [n("Global model")]], accent: "Secure aggregation" },
             longDescription: `
 ## Overview
 In the financial sector, data privacy is paramount. This project demonstrates how we can train powerful fraud detection models across multiple institutions without ever sharing the raw transaction data.
@@ -162,7 +171,8 @@ The system achieved 91% accuracy in detecting fraudulent transactions, comparabl
             ],
             github: "https://github.com/bharat3645/AppXcess-GigX",
             featured: true,
-            image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=2000&auto=format&fit=crop",
+            highlight: true,
+            diagram: { columns: [[n("Client deposits")], [n("Escrow contract", "Solidity")], [n("Approve"), n("Dispute", "2-of-3 vote")], [n("Funds released")]], accent: "Escrow contract" },
             longDescription: `
 ## Overview
 GigX addresses the high fees and lack of trust in traditional freelance platforms. By leveraging Ethereum smart contracts, we created a trustless escrow system where funds are only released when work is verified.
@@ -195,7 +205,8 @@ We used Next.js with Wagmi and Viem for seamless wallet connection and contract 
             ],
             github: "https://github.com/bharat3645/pbl",
             featured: true,
-            image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2000&auto=format&fit=crop",
+            highlight: false,
+            diagram: { columns: [[n("Seed")], [n("GAN", "chaotic key map")], [n("LSTM", "permute and diffuse")], [n("Encrypted image")]], accent: "GAN" },
             longDescription: `
 ## Overview
 Standard encryption like AES is secure but not optimized for the massive size of image data. This project explores using Generative Adversarial Networks (GANs) combined with LSTMs to create a chaotic encryption map.
@@ -229,7 +240,8 @@ The one-pass workflow significantly reduces encryption time compared to traditio
             research: "Summer Research Internship - PGDAV College, University of Delhi",
             github: "https://github.com/bharat3645/Real-and-fake-face-distinction",
             featured: true,
-            image: "https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?q=80&w=2000&auto=format&fit=crop",
+            highlight: true,
+            diagram: { columns: [[n("Video frames")], [n("Face crops", "OpenCV")], [n("CNN detectors")], [n("MCDM fusion", "TOPSIS")], [n("Real or fake")]], accent: "MCDM fusion" },
             longDescription: `
 ## Overview
 With the rise of realistic AI-generated media, distinguishing truth from fiction is a critical challenge. This system uses a custom CNN architecture focused on detecting artifacts common in GAN-generated faces.
@@ -258,7 +270,8 @@ We didn't rely on a single model. We used an ensemble approach where MCDM algori
                 "Reproducible containerised inference"
             ],
             featured: true,
-            image: "https://images.unsplash.com/photo-1559757175-5700dde675bc?q=80&w=2000&auto=format&fit=crop",
+            highlight: true,
+            diagram: { columns: [[n("MRI slice")], [n("Preprocess")], [n("YOLOv8", "PyTorch, CUDA")], [n("Tumor regions")]], accent: "YOLOv8" },
             longDescription: `
 ## Overview
 A containerised brain-tumor detector for MRI scans built on YOLOv8 and PyTorch, reaching 89% accuracy with 15% fewer false positives.
@@ -289,7 +302,8 @@ A containerised brain-tumor detector for MRI scans built on YOLOv8 and PyTorch, 
             ],
             github: "https://github.com/bharat3645/NeuroOCR",
             featured: true,
-            image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=2000&auto=format&fit=crop",
+            highlight: true,
+            diagram: { columns: [[n("Canvas strokes")], [n("Rasterise")], [n("CNN", "TensorFlow.js, in browser")], [n("Prediction")]], accent: "CNN" },
             longDescription: `
 ## Overview
 NeuroOCR is a browser-based handwriting recognition app. The model runs client-side with TensorFlow.js, so recognition is real time and private by default.
@@ -318,7 +332,8 @@ The user draws on a canvas; strokes are rasterised and fed to a TensorFlow.js mo
                 "Low-latency processing"
             ],
             featured: true,
-            image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=2000&auto=format&fit=crop",
+            highlight: false,
+            diagram: { columns: [[n("Camera")], [n("Book detection")], [n("Page dewarp")], [n("OCR", "Tesseract")], [n("Speech")]], accent: "OCR" },
             longDescription: `
 ## Overview
 Access to physical books remains a challenge for the visually impaired. This computer vision system runs on low-power devices to detect book pages, unwarp them, and read the text aloud.
@@ -350,7 +365,8 @@ Access to physical books remains a challenge for the visually impaired. This com
                 "Real-time analytics"
             ],
             featured: true,
-            image: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?q=80&w=2000&auto=format&fit=crop",
+            highlight: false,
+            diagram: { columns: [[n("CCTV feeds")], [n("Edge vehicle count", "YOLO")], [n("MQTT")], [n("Timing algorithm")], [n("Signals")]], accent: "Edge vehicle count" },
             longDescription: `
 ## Overview
 Urban congestion is a major issue. This project utilizes existing CCTV infrastructure to count vehicles and optimize traffic light timings dynamically.
@@ -381,7 +397,8 @@ Edge devices (Raspberry Pi/Jetson Nano) process video feeds locally to count veh
             ],
             github: "https://github.com/bharat3645/Velmora",
             featured: true,
-            image: "https://images.unsplash.com/photo-1642104704074-907c0698cbd9?q=80&w=2000&auto=format&fit=crop",
+            highlight: false,
+            diagram: { columns: [[n("Game client", "Next.js, Phaser")], [n("Realtime server", "Socket.IO, authoritative"), n("Profile API", "Workers, signed")], [n("Contracts", "ERC-20, ERC-721, soulbound")]], accent: "Realtime server" },
             longDescription: `
 ## Overview
 Velmora is a cross-chain NFT gaming platform: players connect a wallet, mint a hand of generative NFTs, and take them into a real-time 2D multiplayer world to trade, battle, and earn soulbound achievement tokens.
@@ -420,7 +437,8 @@ The roadmap includes AI-driven NPCs for dynamic trade/battle negotiation, Chainl
             ],
             github: "https://github.com/bharat3645/firesat-ai",
             featured: true,
-            image: "https://images.unsplash.com/photo-1601582589907-f92af5ed9db8?q=80&w=2000&auto=format&fit=crop",
+            highlight: true,
+            diagram: { columns: [[n("Sentinel-1/2, Landsat", "MODIS"), n("ERA5 weather")], [n("CNN encoder", "channel attention")], [n("BiLSTM", "24-month lookback")], [n("Temporal attention")], [n("Risk at 1, 3, 6 months")]], accent: "Temporal attention" },
             longDescription: `
 ## Overview
 FireSat-AI is a GSoC-style MVP for the "Alaska Wildfire Prediction Using Satellite Imagery" proposal: a hybrid CNN-LSTM + attention model that fuses multi-source satellite imagery with weather reanalysis data to forecast wildfire risk at 1, 3, and 6 month horizons.
@@ -457,7 +475,8 @@ The shipped demo ships with a physically-motivated synthetic dataset (real Alask
             ],
             github: "https://github.com/bharat3645/Backend-Builder",
             featured: true,
-            image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2000&auto=format&fit=crop",
+            highlight: false,
+            diagram: { columns: [[n("Prompt or DSL")], [n("Agentic parser")], [n("Validated spec")], [n("Django"), n("Go Fiber"), n("Rails")], [n("CI builds each")]], accent: "Validated spec" },
             longDescription: `
 ## Overview
 InfraNest collapses backend bootstrapping into one step: describe the system once, in English or in a small declarative DSL, and get a real, runnable project back for the framework you actually need — Django + DRF, Go Fiber + GORM, or Ruby on Rails.
@@ -472,6 +491,57 @@ Generating files is easy; generating files that actually build is the hard part.
 When no OpenAI or Anthropic key is configured, prompt parsing falls back to a deterministic keyword-based parser instead of failing closed, so the platform works end-to-end with zero external dependencies.
             `
         }
+    ],
+
+    research: {
+        interests: [
+            { title: "Securing tool-using agents", text: "Least-privilege enforcement, prompt-injection defence and audit for LLM agents that call tools over MCP." },
+            { title: "Learning from unreliable telemetry", text: "Machine learning on noisy, gappy field-sensor time series, such as groundwater levels, where validation comes before prediction." },
+            { title: "Applied post-quantum cryptography", text: "Getting ML-KEM and crypto inventories into real codebases: correct implementations, and knowing what has to migrate." },
+        ],
+        // Verified against Crossref (DOI) and Google Scholar. Others are listed at the
+        // level the resume states until full citations are confirmed.
+        citations: [
+            {
+                authors: ["V. Shrirao", "B. S. Parihar", "N. Rakesh", "M. Gulhane", "S. Choudhary", "P. Agrawal"],
+                title: "The Impact of Digitalization on Psychological Treatment: Exploring Emerging Technologies in Mental Health Care",
+                venue: "2024 International Conference on Information Science and Communications Technologies (ICISCT), IEEE, pp. 301–305",
+                year: 2024,
+                doi: "10.1109/ICISCT64202.2024.10957151",
+            },
+            {
+                authors: ["T. Likhar", "A. Khan", "B. S. Parihar", "N. Rakesh", "M. Gulhane", "P. Agrawal"],
+                title: "Integration of Computer Vision for Book Detection and Text-to-Speech Conversion Using API for Blind People",
+                venue: "2024 International Conference on Information Science and Communications Technologies (ICISCT), IEEE, pp. 306–313",
+                year: 2024,
+                doi: "10.1109/ICISCT64202.2024.10956795",
+            },
+        ],
+        alsoPublished: [
+            "Journal paper, Springer Nature (Q1), 2026",
+            "Conference paper, IEEE ICPCT 2025, Amity University (Scopus-indexed)",
+            "Two book chapters (2025)",
+        ],
+    },
+
+    // Measured numbers come from each repository's own README.
+    openSource: [
+        { name: "promptproof", lang: "Rust", repo: "https://github.com/bharat3645/promptproof", what: "Scans untrusted tool results, documents and web pages for prompt injection and exfiltration before they reach the model.", metric: "12 of 12 malicious samples flagged, 0 benign samples flagged dangerous, about 72 µs per 1 KB" },
+        { name: "mcp-gateway-lite", lang: "Go", repo: "https://github.com/bharat3645/mcp-gateway-lite", what: "Reverse proxy for MCP servers: per-tool allow and deny on calls and listings, a JSONL audit trail and tool-schema drift detection.", metric: "About 40 µs added per request" },
+        { name: "toolcage", lang: "Rust", repo: "https://github.com/bharat3645/toolcage", what: "Runs every MCP tool call in a fresh wasmtime sandbox that sees only the files its policy grants.", metric: "0.33 ms median added per call" },
+        { name: "The-Ideal-Harness", lang: "TypeScript", repo: "https://github.com/bharat3645/The-Ideal-Harness", what: "Control plane around a stateless LLM: a policy floor on tool hooks, secret redaction, injection fencing and tool-result compression.", metric: "Structured tool output cut from 100,728 to 196 tokens; unique logs only 3.4%, reported as measured" },
+        { name: "agent-rules-audit", lang: "JavaScript", repo: "https://github.com/bharat3645/agent-rules-audit", what: "Offline scanner for AGENTS.md, CLAUDE.md, .cursorrules, skills and MCP configs: injection payloads, hidden Unicode and exfiltration patterns.", metric: "10 rules, zero dependencies, zero network calls" },
+        { name: "mcp-sentinel", lang: "Rust", repo: "https://github.com/bharat3645/mcp-sentinel", what: "Grades each MCP server in a client config from A to F for supply-chain and secret-exposure risk, fully offline.", metric: "37 tests" },
+        { name: "acts-as-mcp", lang: "Ruby", repo: "https://github.com/bharat3645/acts-as-mcp", what: "Exposes a Rails app as a read-only, policy-aware MCP server with explicit attribute exposure and per-call authorization.", metric: "About 4 µs median per tool-call dispatch (5,000 calls)" },
+        { name: "ml-kem-rb", lang: "Ruby", repo: "https://github.com/bharat3645/ml-kem-rb", what: "Pure-Ruby ML-KEM (FIPS 203) post-quantum key encapsulation with zero dependencies, Keccak and SHAKE included.", metric: "Final FIPS 203 test vectors pass; 10,000 full cycles per parameter set in CI" },
+        { name: "pqc-scan", lang: "Rust", repo: null, what: "Builds a cryptography inventory (CycloneDX CBOM) and grades a codebase A to F for post-quantum readiness.", metric: "21 detection rules; CBOM and SARIF output. Private repository, launching soon" },
+    ],
+
+    services: [
+        { title: "AI agents and LLM apps", text: "Agents with tool use and MCP, RAG and GraphRAG, evaluation, and model routing that keeps inference cost down." },
+        { title: "AI security and blockchain", text: "Threat-modelling agent tool calls, injection defence, zero-trust design, and smart contracts with escrow." },
+        { title: "Web and app development", text: "Go and Python backends, React and Next.js front ends, dashboards and APIs built to ship." },
+        { title: "ML, data science and computer vision", text: "Detection and classification models, time-series forecasting and data pipelines." },
     ],
 
     // Counts and venues exactly as on the resume.
@@ -516,8 +586,8 @@ When no OpenAI or Anthropic key is configured, prompt parsing falls back to a de
             start: "2026-08",
             current: true,
             bullets: [
-                "Building GroundWatch, a groundwater field-data platform for a government customer, integrated with HydroGeoSenZ.",
-                "Designed the RTDAS piezometer reporting workflow (stratified means by state, district, taluk, block or basin) and EAPOIS, a 5-layer edge-AI architecture for validating piezometric readings.",
+                "AI and backend engineering on environmental field-sensor data: validation of readings, reporting workflows and edge-AI architecture.",
+                "Product details are under NDA.",
             ],
         },
         {

@@ -4,10 +4,10 @@ import { useState, useEffect } from 'react';
 
 const SECTIONS = [
     { id: 'hero',    label: 'Home'    },
+    { id: 'research', label: 'Research' },
+    { id: 'security-tools', label: 'Tools' },
     { id: 'work',    label: 'Work'    },
-    { id: 'about',   label: 'About'   },
-    { id: 'tech',    label: 'Tech'    },
-    { id: 'blog',    label: 'Logs'    },
+    { id: 'work-with-me', label: 'Work with me' },
     { id: 'contact', label: 'Contact' },
 ];
 
@@ -55,7 +55,10 @@ export function DotNav() {
 
     const scrollTo = (id: string) => {
         const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        if (!el) return;
+        const lenis = (window as unknown as { __lenis?: { scrollTo: (t: HTMLElement, o?: object) => void } }).__lenis;
+        if (lenis) lenis.scrollTo(el, { offset: -24, duration: 1.2 });
+        else el.scrollIntoView({ behavior: 'smooth' });
     };
 
     return (

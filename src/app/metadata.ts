@@ -153,7 +153,8 @@ export const structuredData = {
     url: siteUrl,
     mainEntityOfPage: siteUrl,
     image: headshot,
-    jobTitle: role,
+    jobTitle: 'AI Engineer and AI security researcher',
+    seeks: { '@type': 'Demand', description: 'Funded PhD positions in AI security (Fall 2027), full-time AI engineering roles and contract work' },
     description: personal.summary,
     email: `mailto:${personal.email}`,
     worksFor: [
@@ -263,8 +264,8 @@ export const faqSchema = {
             'Astraon Labs Pvt. Ltd., a healthcare software company. He builds LLM and agent systems, Go and Python backends, ' +
             'and React front ends. He is known online as 404ghost.'),
         faq('Where does Bharat Singh Parihar work?',
-            'Since August 2026 he has been an AI Engineer at Nextent Labs, building GroundWatch, a groundwater field-data ' +
-            'platform for a government customer integrated with HydroGeoSenZ. He also co-founded Astraon Labs in 2026. ' +
+            'Since August 2026 he has been an AI Engineer at Nextent Labs, working on AI and backend systems for ' +
+            'environmental field-sensor data. He also co-founded Astraon Labs in 2026. ' +
             'From December 2025 to July 2026 he was an AI/ML Developer at RnR Consulting Pvt. Ltd. in Delhi.'),
         faq('What is Astraon Labs?',
             'Astraon Labs Pvt. Ltd. is a registered healthcare software company co-founded by Bharat Singh Parihar. Its ' +
@@ -274,6 +275,12 @@ export const faqSchema = {
             'He cut AI inference cost by 58% on large tasks and 65% on small tasks with a 5-module model-routing harness, ' +
             'and held false positives under 1% across 13+ national and financial identifiers in a zero-trust endpoint agent ' +
             'written in Go. He won the GDSC Hackathon (2023) and placed 3rd at the BITS Pilani Web 3.0 Hackathon (2025) with GigX.'),
+        faq('What does Bharat Singh Parihar research?',
+            'Security for tool-using AI agents (least-privilege enforcement, prompt-injection defence and audit over MCP), ' +
+            'machine learning on unreliable field-sensor telemetry, and applied post-quantum cryptography. He is applying ' +
+            'for funded PhD positions in AI security for Fall 2027.'),
+        faq('What open-source security tools has Bharat Singh Parihar built?',
+            portfolioData.openSource.map((t) => `${t.name} (${t.lang}): ${t.what}`).join(' ')),
         faq('What has Bharat Singh Parihar published?',
             'One journal paper in a Springer Nature Q1 journal (2026), three Scopus-indexed IEEE conference papers ' +
             '(ICISCT 2024 and ICPCT 2025), two book chapters, and Indian patent application 202621033605 on groundwater ' +
@@ -325,7 +332,7 @@ export function articleSchema(post: {
         '@type': 'TechArticle',
         headline: post.title,
         description: post.excerpt,
-        image: post.image,
+        image: post.image.startsWith('http') ? post.image : `${siteUrl}${post.image}`,
         datePublished: new Date(post.date).toISOString(),
         dateModified: new Date(post.date).toISOString(),
         url: `${siteUrl}/blog/${post.slug}`,
@@ -341,6 +348,38 @@ export function articleSchema(post: {
 export const globalJsonLd = [structuredData, websiteSchema, astraonOrgSchema];
 
 // Homepage-only nodes.
-export const homeOnlyJsonLd = [profilePageSchema, faqSchema, portfolioSchema];
+// One ScholarlyArticle per verified citation (DOI from Crossref).
+export const scholarlyArticles = portfolioData.research.citations.map((c) => ({
+    '@context': 'https://schema.org',
+    '@type': 'ScholarlyArticle',
+    headline: c.title,
+    name: c.title,
+    datePublished: String(c.year),
+    isPartOf: { '@type': 'PublicationEvent', name: c.venue },
+    sameAs: `https://doi.org/${c.doi}`,
+    identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: c.doi },
+    author: c.authors.map((a) => (a === 'B. S. Parihar' ? { '@id': personId } : { '@type': 'Person', name: a })),
+}));
+
+// Open-source security tools as SoftwareSourceCode.
+export const toolsSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${fullName}: open-source AI security tools`,
+    itemListElement: portfolioData.openSource.map((t, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+            '@type': 'SoftwareSourceCode',
+            name: t.name,
+            description: `${t.what} ${t.metric}.`,
+            programmingLanguage: t.lang,
+            ...(t.repo ? { codeRepository: t.repo, url: t.repo } : {}),
+            author: { '@id': personId },
+        },
+    })),
+};
+
+export const homeOnlyJsonLd = [profilePageSchema, faqSchema, portfolioSchema, toolsSchema, ...scholarlyArticles];
 
 export { siteUrl, fullName, brand, role, siteDescription, personId };

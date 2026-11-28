@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import { renderMarkdown } from '@/lib/markdown';
 import { blogPosts } from '@/data/blog-posts';
 import { ArrowLeft, Calendar, Clock, Tag, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -114,14 +115,8 @@ export default function BlogPostPage({ params }: Props) {
       {/* Content */}
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="prose prose-invert prose-lg max-w-none">
-            {/* Simple Markdown Rendering (Replace with a proper MDX/Markdown renderer in production) */}
-            {/* Post title is the single <h1>; in-content markdown headings start at h2. */}
-            {post.content.split('\n').map((line, i) => {
-                if (line.startsWith('## ')) return <h2 key={i} className="text-2xl font-bold mt-8 mb-4 text-white font-oswald">{line.replace('## ', '')}</h2>
-                if (line.startsWith('# ')) return <h2 key={i} className="text-3xl font-bold mt-8 mb-4 text-white font-oswald">{line.replace('# ', '')}</h2>
-                if (line.trim() === '') return <br key={i} />
-                return <p key={i} className="text-muted-foreground mb-4 leading-relaxed">{line}</p>
-            })}
+            {/* Post title is the single <h1>; in-content headings start at h2. */}
+            {renderMarkdown(post.content)}
         </div>
         
         <div className="mt-12 pt-8 border-t border-white/10 flex justify-between items-center">

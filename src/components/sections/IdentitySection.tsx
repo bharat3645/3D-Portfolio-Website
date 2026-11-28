@@ -108,9 +108,7 @@ export function IdentitySection() {
                         transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
                         className="max-w-xl text-base md:text-lg text-neutral-400 leading-relaxed font-body font-light text-justify"
                     >
-                        I&apos;m an AI engineer at Nextent Labs and co-founder of Astraon Labs, a healthcare software company.
-                        I build LLM and agent systems, Go and Python backends, and React front ends, and I keep the work <span className="text-white">production-ready</span> and <span className="text-white">research-grounded</span>:
-                        one Springer Nature Q1 paper, three Scopus-indexed IEEE papers and an Indian patent application.
+                        I&apos;m an AI engineer at Nextent Labs and co-founder of Astraon Labs, a healthcare software company. I build LLM and agent systems, Go and Python backends and React front ends, and I research what keeps them safe: <span className="text-white">least-privilege tool use for agents</span>, injection defence and <span className="text-white">post-quantum cryptography</span>. The same work shows up three ways: shipped code, open-source security tools, and peer-reviewed papers.
                     </motion.div>
 
                     {/* Removed decorative line for seamless look */}

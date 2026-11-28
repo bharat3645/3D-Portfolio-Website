@@ -26,6 +26,9 @@ import { CredibilitySection } from '@/components/sections/CredibilitySection';
 import { TechSection } from '@/components/sections/TechSection';
 import { BlogPreviewSection } from '@/components/sections/BlogPreviewSection';
 import { FinalCTA } from '@/components/sections/FinalCTA';
+import { ResearchSection } from '@/components/sections/ResearchSection';
+import { SecurityToolsSection } from '@/components/sections/SecurityToolsSection';
+import { WorkWithMeSection } from '@/components/sections/WorkWithMeSection';
 
 const BOOT_KEY = 'bsp-booted';
 
@@ -83,15 +86,18 @@ export default function Home() {
 
                 <div className="relative z-10">
                     <HeroSection />
-                    <CurrentRoleSection />
                     <IdentitySection />
-                    <SkillDomains />
                     <StatsSection />
-                    <ExperienceSection />
+                    <CurrentRoleSection />
+                    <ResearchSection />
+                    <SecurityToolsSection />
                     <WorkSection />
+                    <ExperienceSection />
+                    <SkillDomains />
                     <CredibilitySection />
                     <TechSection />
                     <BlogPreviewSection />
+                    <WorkWithMeSection />
                     <FinalCTA />
                 </div>
             </main>

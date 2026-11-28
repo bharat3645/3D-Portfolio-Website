@@ -3,13 +3,13 @@
 import { motion, useInView } from 'framer-motion';
 import { useState, useRef } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { ArchitectureDiagram } from '@/components/graphics/ArchitectureDiagram';
 import { portfolioData } from '@/data/portfolioData';
 import { SectionHeading } from '@/components/ui/TextReveal';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-const projects = portfolioData.featuredProjects.map((p, i) => ({
+const projects = portfolioData.featuredProjects.filter((p) => p.highlight).map((p, i) => ({
     id: p.id,
     index: i,
     title: p.title,
@@ -19,7 +19,7 @@ const projects = portfolioData.featuredProjects.map((p, i) => ({
     problem: p.problem,
     solution: p.solution,
     tech: p.techStack.slice(0, 3).join(', '),
-    image: p.image,
+    diagram: p.diagram,
     impact: p.impact[0] ?? '',
 }));
 
@@ -52,7 +52,7 @@ export function WorkSection() {
                 <SectionHeading
                     label="Selected Works"
                     heading="Engineering Impact"
-                    subtext="Production-grade systems built to solve real problems"
+                    subtext="Systems built, measured and shipped. Each diagram is the real architecture."
                 />
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6">
@@ -65,8 +65,30 @@ export function WorkSection() {
                         />
                     ))}
                 </div>
+
+                <MoreProjects />
             </div>
         </section>
+    );
+}
+
+// The remaining projects, compact: still linked and crawlable, without crowding the grid.
+function MoreProjects() {
+    const rest = portfolioData.featuredProjects.filter((p) => !p.highlight);
+    return (
+        <div className="mt-16">
+            <h3 className="text-sm text-neutral-400 mb-4">More projects</h3>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 border-t border-white/[0.06]">
+                {rest.map((p) => (
+                    <li key={p.id} className="border-b border-white/[0.06]">
+                        <Link href={`/work/${p.id}`} className="group flex items-baseline justify-between gap-6 py-4 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#E61E32]">
+                            <span className="text-neutral-200 group-hover:text-white transition-colors">{p.title}</span>
+                            <span className="text-xs text-neutral-400 text-right">{p.tagline}</span>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        </div>
     );
 }
 
@@ -173,28 +195,6 @@ function ProjectCard({
                     `}>
                         {/* Full-bleed image — Ken-Burns surge on hover. The image
                             scales/brightens; the gradient stays put so text stays legible. */}
-                        {project.image && (
-                            <div className="absolute inset-0 overflow-hidden">
-                                <div
-                                    className="absolute inset-0"
-                                    style={{
-                                        opacity: hovered ? 0.34 : 0.05,
-                                        transform: hovered ? 'scale(1.08)' : 'scale(1)',
-                                        transition: 'opacity 1.1s ease-out, transform 1.1s ease-out',
-                                    }}
-                                >
-                                    <Image
-                                        src={project.image}
-                                        alt={project.title}
-                                        fill
-                                        sizes="(max-width: 1024px) 100vw, 50vw"
-                                        className="object-cover"
-                                    />
-                                </div>
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/85 to-[#080808]/40" />
-                            </div>
-                        )}
-
                         {/* Ghost index numeral — depth layer behind content */}
                         <span
                             aria-hidden="true"
@@ -223,6 +223,13 @@ function ProjectCard({
                             <div className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${hovered ? 'bg-[#E61E32] shadow-[0_0_10px_#E61E32]' : 'bg-white/10'}`} />
                         </div>
 
+                        {/* The project's real architecture, drawn from its data */}
+                        {project.diagram && (
+                            <div className={`relative z-10 mb-8 transition-opacity duration-500 ${hovered ? 'opacity-100' : 'opacity-75'}`}>
+                                <ArchitectureDiagram spec={project.diagram} title={project.title} compact />
+                            </div>
+                        )}
+
                         {/* Content */}
                         <div className="relative z-10">
                             <div style={{ overflow: 'hidden' }} className="mb-2">
@@ -236,7 +243,7 @@ function ProjectCard({
                                 </motion.h3>
                             </div>
 
-                            <p className="font-mono text-xs text-neutral-400 mb-5 group-hover:text-neutral-500 transition-colors">
+                            <p className="font-mono text-xs text-neutral-400 mb-5 group-hover:text-neutral-400 transition-colors">
                                 {project.tech}
                             </p>
 
@@ -265,7 +272,7 @@ function ProjectCard({
                                     transition: 'max-height 0.5s cubic-bezier(0.16,1,0.3,1), opacity 0.4s ease',
                                 }}
                             >
-                                <p className="text-sm text-neutral-500 font-light leading-relaxed max-w-md mb-4">
+                                <p className="text-sm text-neutral-400 font-light leading-relaxed max-w-md mb-4">
                                     {project.solution}
                                 </p>
                             </div>

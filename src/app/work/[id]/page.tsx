@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import { ArchitectureDiagram } from '@/components/graphics/ArchitectureDiagram';
 import { notFound } from 'next/navigation';
+import { renderMarkdown } from '@/lib/markdown';
 import { portfolioData } from '@/data/portfolioData';
 import { ArrowLeft, ExternalLink, Github, Calendar, CheckCircle2, Layers } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -57,7 +58,6 @@ export default function ProjectPage({ params }: Props) {
       name: project.title,
       description: project.tagline,
       url: `${siteUrl}/work/${project.id}`,
-      ...(project.image ? { image: project.image } : {}),
       programmingLanguage: project.techStack,
       author: { '@type': 'Person', name: fullName, url: siteUrl },
       ...(project.github ? { codeRepository: project.github } : {}),
@@ -70,50 +70,30 @@ export default function ProjectPage({ params }: Props) {
   ];
 
   return (
-    <article id="main-content" tabIndex={-1} className="min-h-screen bg-bg-void pt-32 pb-24 focus:outline-none">
+    <article id="main-content" tabIndex={-1} className="min-h-screen bg-bg-void pt-24 pb-24 focus:outline-none">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      {/* Hero Header */}
-      <div className="relative h-[60vh] w-full overflow-hidden mb-12">
-        <div className="absolute inset-0">
-            {project.image && (
-                <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    priority
-                    className="object-cover"
-                />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-bg-void via-bg-void/80 to-transparent" />
-        </div>
-
-        <div className="absolute bottom-0 left-0 right-0 p-8">
-            <div className="max-w-6xl mx-auto">
-                <Link href="/#work">
-                    <Button variant="ghost" className="text-white/80 hover:text-white mb-6 pl-0 hover:bg-transparent">
-                        <ArrowLeft className="mr-2 h-4 w-4" />
-                        Back to Works
-                    </Button>
-                </Link>
-                
-                <div className="flex flex-wrap gap-4 text-sm text-white/60 mb-6">
-                    <span className="flex items-center gap-1 bg-white/10 px-3 py-1 rounded-full text-white">
-                        {project.period}
-                    </span>
-                </div>
-
-                <h1 className="text-4xl md:text-6xl font-bold font-oswald text-white mb-4 leading-tight">
-                    {project.title}
-                </h1>
-                <p className="text-xl md:text-2xl text-muted-foreground font-light max-w-3xl">
-                    {project.tagline}
-                </p>
-            </div>
-        </div>
-      </div>
+      {/* Header */}
+      <header className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+        <Link href="/#work" className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white mb-10 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#E61E32]">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          Back to work
+        </Link>
+        <p className="text-sm text-white/60 mb-4">{project.period}</p>
+        <h1 className="text-4xl md:text-6xl font-bold font-display text-white mb-4 leading-tight tracking-tight [text-wrap:balance]">
+          {project.title}
+        </h1>
+        <p className="text-xl md:text-2xl text-white/70 font-light max-w-3xl [text-wrap:pretty]">
+          {project.tagline}
+        </p>
+        {project.diagram && (
+          <div className="mt-12 rounded-sm border border-white/[0.06] bg-white/[0.015] p-6 md:p-10">
+            <ArchitectureDiagram spec={project.diagram} title={project.title} />
+          </div>
+        )}
+      </header>
 
       {/* Content */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -166,7 +146,8 @@ export default function ProjectPage({ params }: Props) {
 
             {/* Sidebar */}
             <div className="space-y-8">
-                {/* Quick Links */}
+                {/* Quick Links — only when there is a public repo or demo */}
+                {(project.github || ('demo' in project && project.demo)) && (
                 <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                     <h3 className="text-lg font-bold text-white mb-4">Project Links</h3>
                     <div className="flex flex-col gap-3">
@@ -188,6 +169,7 @@ export default function ProjectPage({ params }: Props) {
                         )}
                     </div>
                 </div>
+                )}
 
                 {/* Tech Stack */}
                 <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -226,47 +208,3 @@ function describe(p: { tagline: string; solution: string }) {
   return text.length <= 158 ? text : text.slice(0, 155).replace(/\s+\S*$/, '') + '…';
 }
 
-// Inline markdown: **bold** and `code`.
-function inline(text: string, key: string) {
-  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean).map((part, i) => {
-    if (part.startsWith('**')) return <strong key={`${key}-${i}`} className="text-white font-semibold">{part.slice(2, -2)}</strong>;
-    if (part.startsWith('`')) return <code key={`${key}-${i}`} className="font-mono text-sm text-white/90">{part.slice(1, -1)}</code>;
-    return part;
-  });
-}
-
-// Block markdown: ## / ### headings, - and 1. lists grouped into real lists, paragraphs.
-function renderMarkdown(md: string) {
-  const out: React.ReactNode[] = [];
-  let list: { ordered: boolean; items: string[] } | null = null;
-  const flush = () => {
-    if (!list) return;
-    const { ordered, items } = list;
-    const Tag = ordered ? 'ol' : 'ul';
-    const k = out.length;
-    out.push(
-      <Tag key={`l${k}`} className={`${ordered ? 'list-decimal' : 'list-disc'} pl-6 mb-6 space-y-2 text-muted-foreground`}>
-        {items.map((it, i) => <li key={i}>{inline(it, `li${k}-${i}`)}</li>)}
-      </Tag>,
-    );
-    list = null;
-  };
-  md.split('\n').forEach((raw, i) => {
-    const line = raw.trim();
-    const ul = line.match(/^- (.*)/);
-    const ol = line.match(/^\d+\.\s+(.*)/);
-    if (ul || ol) {
-      const ordered = !!ol;
-      if (!list || list.ordered !== ordered) { flush(); list = { ordered, items: [] }; }
-      list.items.push((ul ?? ol)![1]);
-      return;
-    }
-    flush();
-    if (!line) return;
-    if (line.startsWith('### ')) out.push(<h3 key={i} className="text-xl font-bold mt-6 mb-3 text-white">{inline(line.slice(4), `h${i}`)}</h3>);
-    else if (line.startsWith('## ')) out.push(<h2 key={i} className="text-2xl font-bold mt-8 mb-4 text-white font-oswald">{inline(line.slice(3), `h${i}`)}</h2>);
-    else out.push(<p key={i} className="text-muted-foreground mb-4 leading-relaxed">{inline(line, `p${i}`)}</p>);
-  });
-  flush();
-  return out;
-}

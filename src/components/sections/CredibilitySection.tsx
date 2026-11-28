@@ -47,22 +47,6 @@ function Credibility() {
                         </div>
                     </div>
 
-                    {/* Research */}
-                    <div>
-                        <SectionLabel>Research & Publications</SectionLabel>
-                        <div className="mb-6">
-                            <h4 className="text-lg text-text-primary font-display font-medium">1 Q1 Journal • 3 IEEE Papers • 2 Book Chapters • 1 Patent</h4>
-                            <p className="text-xs text-text-muted mt-2 uppercase tracking-wide">Topics: Computer Vision, Federated Learning, Forecasting, Groundwater Analytics</p>
-                        </div>
-                        <ul className="space-y-3 pl-4">{/* Removed border for seamless look */}
-                            <ListItem text="Journal paper — Springer Nature (Q1), 2026" />
-                            <ListItem text="Conference papers — IEEE ICISCT 2024, Kookmin University (Scopus-indexed, 2 papers)" />
-                            <ListItem text="Conference paper — IEEE ICPCT 2025, Amity University (Scopus-indexed)" />
-                            <ListItem text="Patent — Indian application 202621033605, Groundwater Level Analysis and Prediction System Using Integrated ML and Time Series Analysis (co-inventor; filed Mar 2026, published May 2026)" />
-                            <ListItem text="Book Chapter — Industry 4.0 Federated Learning (2025)" />
-                            <ListItem text="Book Chapter — AI Forecasting for Renewable Energy (2025)" />
-                        </ul>
-                    </div>
 
                     {/* Awards */}
                     <div>

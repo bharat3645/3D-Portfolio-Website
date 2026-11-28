@@ -43,7 +43,7 @@ export default {
 				text: {
 					primary: '#FFFFFF',
 					secondary: '#A3A3A3',
-					muted: '#525252',
+					muted: '#8f8f8f',
 				},
 			},
 			fontFamily: {

@@ -97,8 +97,11 @@ export function MotionProvider({ children }: MotionProviderProps) {
         // SCROLL SETUP — snappy + smooth. lerp-based (no long `duration` coast),
         // so the viewport tracks the wheel/finger instead of gliding after input
         // stops. This is what kills the "laggy/heavy" perception.
+        // Reduced motion: native scrolling, no smoothing.
+        if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
         const lenis = new Lenis({
-            lerp: 0.1,            // responsive catch-up; higher = snappier
+            lerp: 0.085,            // responsive catch-up; higher = snappier
             orientation: 'vertical',
             smoothWheel: true,
             wheelMultiplier: 1.0, // 1:1 with native wheel distance
@@ -107,6 +110,22 @@ export function MotionProvider({ children }: MotionProviderProps) {
             syncTouch: false,     // native touch on mobile — no smoothing jank
         });
         lenisRef.current = lenis;
+        (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+
+        // In-page links glide through Lenis instead of jumping.
+        const onAnchor = (e: MouseEvent) => {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+            const a = (e.target as HTMLElement | null)?.closest?.('a[href*="#"]') as HTMLAnchorElement | null;
+            if (!a) return;
+            const url = new URL(a.href, location.href);
+            if (url.pathname !== location.pathname || !url.hash) return;
+            const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+            if (!target) return;
+            e.preventDefault();
+            lenis.scrollTo(target, { offset: -24, duration: 1.2, easing: (t: number) => 1 - Math.pow(1 - t, 4) });
+            history.pushState(null, '', url.hash);
+        };
+        document.addEventListener('click', onAnchor);
 
         // MOUSE SETUP
         const handleMouseMove = (e: MouseEvent) => {
@@ -163,6 +182,7 @@ export function MotionProvider({ children }: MotionProviderProps) {
         rafId = requestAnimationFrame(raf);
 
         return () => {
+            document.removeEventListener('click', onAnchor);
             cancelAnimationFrame(rafId);
             lenis.destroy();
             window.removeEventListener('mousemove', handleMouseMove);
