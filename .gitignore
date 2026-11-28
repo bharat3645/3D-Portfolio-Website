@@ -1,9 +1,11 @@
 # Sitemap
-sitemap.xml
-sitemap.xml.gz
+/sitemap.xml
+/public/sitemap.xml
+/public/sitemap.xml.gz
 
 # Robots
-robots.txt
+/robots.txt
+/public/robots.txt
 
 # Environment files
 .env
